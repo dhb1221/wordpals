@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=600">
+<title>词汇豹豹 · 方案 C「软糖盲盒铺」风格提案板</title>
+<style>
+@font-face{
+  font-family:'ZCOOL KuaiLe';
+  src:url('../fonts/ZCOOLKuaiLe-Regular.ttf') format('truetype');
+  font-weight:400;
+  font-style:normal;
+  font-display:swap;
+}
+:root{
+  --cream:#FFF2DD;
+  --peach:#FFB489;
+  --butter:#FFE27A;
+  --mint:#A6EFDD;
+  --grape:#B7A4FF;
+  --sky:#9EDCFF;
+  --berry:#FF8B8B;
+  --ink:#5B4656;
+  --ink-soft:#83616F;
+  --ink-mute:#A07D89;
+  --font-display:'ZCOOL KuaiLe','Noto Sans CJK SC',sans-serif;
+  --font-body:'Noto Sans CJK SC','Noto Sans SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:#F5E4D4;
+  color:var(--ink);
+  font-family:var(--font-body);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+.svg-defs{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none;}
+.board{
+  width:600px;
+  height:900px;
+  margin:0 auto;
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+  background-color:#FFF4E4;
+  background-image:
+    radial-gradient(140px 125px at 92% 6%, rgba(183,164,255,.46) 0%, rgba(183,164,255,0) 72%),
+    radial-gradient(150px 145px at 0% 39%, rgba(166,239,221,.48) 0%, rgba(166,239,221,0) 72%),
+    radial-gradient(165px 160px at 100% 64%, rgba(255,226,122,.40) 0%, rgba(255,226,122,0) 72%),
+    radial-gradient(170px 145px at 2% 96%, rgba(255,139,139,.24) 0%, rgba(255,139,139,0) 72%),
+    radial-gradient(rgba(255,139,139,.11) 1.1px, transparent 1.3px),
+    linear-gradient(180deg,#FFF8ED 0%,#FFF3E2 52%,#FFEEDD 100%);
+  background-size:auto,auto,auto,auto,18px 18px,auto;
+}
+.board::after{
+  content:"";
+  position:absolute;
+  inset:9px;
+  border:1.5px dashed rgba(255,139,139,.34);
+  border-radius:27px;
+  pointer-events:none;
+  z-index:5;
+}
+.tape{
+  position:absolute;
+  left:0;right:0;top:0;
+  height:7px;
+  z-index:6;
+  background:repeating-linear-gradient(90deg,#FFB489 0 18px,#FFE27A 18px 36px,#A6EFDD 36px 54px,#FFF8EC 54px 72px);
+  opacity:.9;
+  box-shadow:0 2px 4px rgba(91,70,86,.08);
+}
+.page{
+  position:relative;
+  z-index:2;
+  height:900px;
+  padding:0 26px;
+  display:flex;
+  flex-direction:column;
+}
+
+/* ---------- header ---------- */
+.hero{
+  position:relative;
+  flex:none;
+  height:148px;
+  padding-top:17px;
+}
+.hero::before{
+  content:"";
+  position:absolute;
+  left:-40px;right:-40px;top:-30px;
+  height:190px;
+  pointer-events:none;
+  z-index:0;
+  background:radial-gradient(ellipse at 62% 38%, rgba(255,255,255,.58) 0%, rgba(255,255,255,0) 64%);
+}
+.topbar,.hero-main{position:relative;z-index:1;}
+.topbar{
+  height:20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  white-space:nowrap;
+}
+.brand{display:flex;align-items:center;gap:5px;line-height:1;}
+.brand-ico{width:20px;height:20px;display:block;flex:0 0 20px;filter:drop-shadow(0 2px 3px rgba(91,70,86,.10));}
+.brand b{font-family:var(--font-display);font-weight:400;font-size:12px;letter-spacing:.03em;color:var(--ink);}
+.brand-en{font-size:6px;font-weight:700;letter-spacing:.14em;color:#A07C87;margin-left:1px;}
+.top-mid{
+  display:inline-flex;
+  align-items:center;
+  font-size:8px;
+  line-height:1;
+  font-weight:500;
+  letter-spacing:.12em;
+  color:#86606E;
+  background:rgba(255,255,255,.62);
+  border:1px solid rgba(255,255,255,.92);
+  border-radius:99px;
+  padding:4px 10px 4px 12px;
+  box-shadow:0 2px 6px rgba(91,70,86,.05);
+}
+.top-right{font-size:6.5px;font-weight:700;letter-spacing:.14em;color:#A07C87;}
+.top-right b{font-family:var(--font-display);font-weight:400;font-size:9px;color:#DE6E7C;letter-spacing:.04em;margin-left:3px;}
+.hero-main{
+  height:90px;
+  margin-top:6px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.concept-badge{
+  position:relative;
+  flex:0 0 88px;
+  width:88px;
+  height:88px;
+  border-radius:27px;
+  transform:rotate(-4deg);
+  background:linear-gradient(145deg,#FFE09A 0%,#FFB489 48%,#FF8B96 100%);
+  border:2px solid rgba(255,255,255,.9);
+  box-shadow:0 10px 18px rgba(221,116,120,.28), inset 0 2px 0 rgba(255,255,255,.75), inset 0 -10px 16px rgba(213,96,113,.20);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+.concept-badge::before{
+  content:"";
+  position:absolute;
+  left:10px;top:7px;
+  width:48px;height:20px;
+  border-radius:50%;
+  background:rgba(255,255,255,.38);
+  transform:rotate(-20deg);
+  filter:blur(1.5px);
+}
+.concept-badge::after{
+  content:"";
+  position:absolute;
+  right:11px;top:12px;
+  width:11px;height:11px;
+  background:#FFFDF4;
+  opacity:.9;
+  clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);
+}
+.concept-badge .num{
+  position:relative;z-index:1;
+  font-family:var(--font-body);
+  font-weight:700;
+  font-size:10.5px;
+  line-height:1;
+  letter-spacing:.22em;
+  color:#8C4351;
+  background:rgba(255,249,238,.9);
+  padding:3px 8px 3px 10px;
+  border-radius:99px;
+  box-shadow:0 1px 0 rgba(255,255,255,.6);
+}
+.concept-badge .letter{
+  position:relative;z-index:1;
+  font-family:var(--font-display);
+  font-weight:400;
+  font-size:48px;
+  line-height:.92;
+  color:#FFF9EF;
+  text-shadow:0 3px 0 rgba(196,88,104,.32), 0 6px 12px rgba(165,73,86,.20);
+  margin-top:2px;
+  padding-right:2px;
+}
+.title-block{
+  flex:1;
+  min-width:0;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.kicker{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  font-size:8px;
+  line-height:1.1;
+  color:#8F6876;
+  letter-spacing:.04em;
+  margin-bottom:3px;
+  white-space:nowrap;
+}
+.kicker .en{font-size:7.2px;font-weight:700;letter-spacing:.16em;color:#A27C88;}
+.kicker .sep{width:4px;height:4px;border-radius:50%;background:#FFB489;flex:none;}
+.kicker .cn{font-weight:500;letter-spacing:.04em;}
+.title-block h1{
+  font-family:var(--font-display);
+  font-weight:400;
+  font-size:58px;
+  line-height:1;
+  letter-spacing:1px;
+  margin:0;
+  padding:0;
+  background:linear-gradient(180deg,#FF9B79 0%,#FF7B8A 56%,#EB5F80 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 2px 0 rgba(255,255,255,.95)) drop-shadow(0 5px 7px rgba(197,107,121,.22));
+  white-space:nowrap;
+}
+.tagline{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  margin:3px 0 0;
+  font-size:12px;
+  line-height:1.3;
+  font-weight:500;
+  color:#71505F;
+  letter-spacing:.02em;
+  white-space:nowrap;
+}
+.tagline::before{
+  content:"";
+  width:6px;height:6px;border-radius:50%;
+  background:linear-gradient(135deg,#FFE27A,#FFB489);
+  box-shadow:0 0 0 2px rgba(255,226,122,.3);
+  flex:none;
+}
+.title-spark{
+  position:absolute;
+  right:12px;top:-5px;
+  width:11px;height:11px;
+  background:#FFE27A;
+  opacity:.95;
+  clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);
+}
+.stamp{
+  flex:0 0 66px;
+  width:66px;
+  height:66px;
+  border-radius:50%;
+  transform:rotate(8deg);
+  background:linear-gradient(145deg,#FFFEF8 0%,#FFF0D9 100%);
+  border:1.5px dashed #FFA995;
+  box-shadow:0 5px 12px rgba(91,70,86,.08), inset 0 0 0 4px rgba(255,255,255,.55);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  line-height:1;
+}
+.stamp-top{font-size:5.4px;font-weight:700;letter-spacing:.16em;color:#B28B94;}
+.stamp b{font-family:var(--font-display);font-weight:400;font-size:17px;color:#D96879;margin:2px 0 1px;letter-spacing:.02em;}
+.stamp-bottom{font-size:6.2px;font-weight:500;color:#8D6A76;letter-spacing:.01em;white-space:nowrap;}
+
+/* ---------- shared section heads ---------- */
+.sec-head{
+  height:22px;
+  margin:0 0 8px;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  white-space:nowrap;
+  overflow:hidden;
+}
+.sec-index{
+  flex:none;
+  font-family:var(--font-display);
+  font-size:9px;
+  line-height:1;
+  color:#FFF9F0;
+  background:linear-gradient(135deg,#FFB489,#FF8B96);
+  padding:4px 7px;
+  border-radius:99px;
+  box-shadow:0 2px 5px rgba(228,123,128,.25), inset 0 1px 0 rgba(255,255,255,.5);
+  letter-spacing:.03em;
+}
+.sec-head h2{
+  font-family:var(--font-display);
+  font-weight:400;
+  font-size:18px;
+  line-height:1;
+  margin:0;
+  letter-spacing:.01em;
+  color:var(--ink);
+}
+.sec-en{font-size:6.5px;font-weight:700;letter-spacing:.13em;color:#AC8A94;margin-top:3px;}
+.sec-note{margin-left:auto;font-size:8.5px;line-height:1.2;color:#8F6D79;letter-spacing:.02em;}
+.sec-note.hot{color:#C65F74;font-weight:700;}
+
+/* ---------- characters ---------- */
+.chars{flex:none;}
+.seal-grid{display:flex;gap:14px;height:176px;}
+.seal-card{
+  position:relative;
+  flex:1 1 0;
+  min-width:0;
+  height:176px;
+  overflow:hidden;
+  border-radius:78px 78px 27px 27px;
+  border:2px solid rgba(255,255,255,.9);
+  box-shadow:0 9px 18px rgba(91,70,86,.11), inset 0 2px 0 rgba(255,255,255,.85);
+}
+.seal-card.grape{
+  background:
+    radial-gradient(120px 100px at 22% 12%, rgba(255,255,255,.72) 0%, rgba(255,255,255,0) 66%),
+    linear-gradient(160deg,#F3EEFF 0%,#D9CEFF 52%,#B7A4FF 100%);
+}
+.seal-card.mint{
+  background:
+    radial-gradient(120px 100px at 22% 12%, rgba(255,255,255,.78) 0%, rgba(255,255,255,0) 66%),
+    linear-gradient(160deg,#F1FFFA 0%,#C7F6EA 52%,#99EBDA 100%);
+}
+.seal-card.hero{
+  flex:0 0 194px;
+  border-radius:88px 88px 30px 30px;
+  background:
+    radial-gradient(150px 120px at 50% 12%, rgba(255,255,255,.9) 0%, rgba(255,255,255,0) 68%),
+    linear-gradient(160deg,#FFFEF9 0%,#FFF0D6 50%,#FFCBA8 100%);
+  box-shadow:0 11px 20px rgba(197,112,82,.17), inset 0 2px 0 rgba(255,255,255,.95);
+}
+.seal-card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  background-image:radial-gradient(rgba(255,255,255,.65) 1.15px, transparent 1.45px);
+  background-size:11px 11px;
+  opacity:.8;
+  -webkit-mask-image:radial-gradient(120% 95% at 50% 42%, transparent 42%, #000 86%);
+  mask-image:radial-gradient(120% 95% at 50% 42%, transparent 42%, #000 86%);
+  pointer-events:none;
+}
+.seal-card::after{
+  content:"";
+  position:absolute;
+  left:12%;right:12%;bottom:34px;
+  height:34px;
+  border-radius:50%;
+  background:rgba(255,255,255,.35);
+  filter:blur(10px);
+  z-index:0;
+  pointer-events:none;
+}
+.seal-art{
+  position:absolute;
+  left:50%;
+  top:6px;
+  width:132px;
+  height:auto;
+  transform:translateX(-50%);
+  z-index:2;
+  display:block;
+  filter:drop-shadow(0 6px 6px rgba(91,70,86,.10));
+}
+.seal-card.hero .seal-art{top:5px;width:146px;}
+.sp{
+  position:absolute;
+  background:#FFFFFF;
+  clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);
+  z-index:1;
+  opacity:.85;
+  pointer-events:none;
+}
+.grape .sp1{top:42px;left:14px;width:10px;height:10px;}
+.grape .sp2{top:86px;right:12px;width:7px;height:7px;opacity:.75;}
+.mint .sp1{top:42px;right:14px;width:10px;height:10px;}
+.mint .sp2{top:86px;left:12px;width:7px;height:7px;opacity:.75;}
+.hero .sp1{top:42px;right:12px;width:9px;height:9px;background:#FFE27A;opacity:.95;}
+.hero .sp2{top:78px;left:12px;width:7px;height:7px;opacity:.8;}
+.seal-plate{
+  position:absolute;
+  left:50%;
+  bottom:7px;
+  transform:translateX(-50%);
+  width:82%;
+  padding:5px 5px 4px;
+  border-radius:16px;
+  background:rgba(255,253,248,.93);
+  border:1.5px solid rgba(255,255,255,.95);
+  box-shadow:0 4px 10px rgba(91,70,86,.12), inset 0 1px 0 rgba(255,255,255,.9);
+  text-align:center;
+  z-index:3;
+}
+.seal-plate b{
+  display:block;
+  font-family:var(--font-display);
+  font-weight:400;
+  font-size:13px;
+  line-height:1.05;
+  color:var(--ink);
+  white-space:nowrap;
+}
+.seal-plate b i{font-style:normal;font-family:var(--font-body);font-weight:700;font-size:9px;color:#D36B7A;margin-left:3px;letter-spacing:.02em;}
+.seal-plate span{
+  display:block;
+  margin-top:2px;
+  font-size:8px;
+  line-height:1.2;
+  color:#886874;
+  white-space:nowrap;
+  letter-spacing:.01em;
+}
+.hero .seal-plate b{font-size:15px;}
+.hero .seal-plate span{font-size:8.5px;}
+
+/* ---------- gameplay scenes ---------- */
+.plays{flex:none;margin-top:8px;}
+.play-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;height:184px;}
+.game-card{
+  width:100%;
+  height:184px;
+  padding:8px;
+  border-radius:27px;
+  border:2px solid rgba(255,255,255,.92);
+  overflow:hidden;
+  box-shadow:0 9px 18px rgba(91,70,86,.10), inset 0 1px 0 #fff;
+}
+.game-card.kitchen{background:linear-gradient(160deg,#FFFDF7 0%,#FFF1DE 100%);}
+.game-card.battle{background:linear-gradient(160deg,#FDFBFF 0%,#EEE7FF 100%);}
+.game-head{
+  height:26px;
+  display:flex;
+  align-items:center;
+  gap:5px;
+  padding:0 4px;
+  margin-bottom:4px;
+  white-space:nowrap;
+}
+.game-ico{
+  flex:0 0 22px;
+  width:22px;
+  height:22px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8);
+}
+.kitchen .game-ico{background:#FFE27A;}
+.battle .game-ico{background:#D6C9FF;}
+.game-title{
+  margin:0;
+  font-family:var(--font-display);
+  font-weight:400;
+  font-size:17px;
+  line-height:1;
+  color:var(--ink);
+  letter-spacing:.01em;
+}
+.battle .game-title{font-size:15px;}
+.game-sub{font-size:8.5px;line-height:1;color:#8D6B78;letter-spacing:.02em;margin-top:1px;}
+.game-tag{
+  margin-left:auto;
+  font-size:8px;
+  font-weight:700;
+  line-height:1;
+  padding:4px 7px;
+  border-radius:99px;
+  white-space:nowrap;
+}
+.kitchen .game-tag{background:#FFF0C8;color:#956033;border:1px solid rgba(255,255,255,.8);}
+.battle .game-tag{background:#E4DAFF;color:#6E58B8;border:1px solid rgba(255,255,255,.8);}
+.game-window{
+  position:relative;
+  width:100%;
+  height:138px;
+  border-radius:20px;
+  overflow:hidden;
+  background:#FFF6E8;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.4), 0 2px 5px rgba(91,70,86,.06);
+}
+.game-window::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:20px;
+  border:2px solid rgba(255,255,255,.82);
+  box-shadow:inset 0 2px 5px rgba(255,255,255,.25);
+  pointer-events:none;
+}
+.scene-art{display:block;width:100%;height:100%;}
+.t-display{font-family:'ZCOOL KuaiLe','Noto Sans CJK SC',sans-serif;}
+.t-body{font-family:'Noto Sans CJK SC','Noto Sans SC','Source Han Sans SC',sans-serif;}
+
+/* ---------- info panels ---------- */
+.panel{
+  flex:none;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 12px;
+  border-radius:24px;
+  border:1.5px solid rgba(255,255,255,.95);
+  background:rgba(255,252,246,.84);
+  box-shadow:0 6px 14px rgba(91,70,86,.07), inset 0 1px 0 #fff;
+}
+.palette-panel{margin-top:10px;height:66px;}
+.motion-panel{margin-top:8px;height:68px;gap:8px;padding:11px 12px;}
+.mini-head{
+  flex:0 0 84px;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  line-height:1;
+  white-space:nowrap;
+}
+.mini-title{display:flex;align-items:center;gap:4px;}
+.mini-num{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-family:var(--font-display);
+  font-size:8px;
+  line-height:1;
+  color:#fff;
+  background:linear-gradient(135deg,#FFB489,#FF8B96);
+  padding:3px 5px;
+  border-radius:99px;
+  letter-spacing:.02em;
+}
+.mini-title b{
+  font-family:var(--font-display);
+  font-weight:400;
+  font-size:11.5px;
+  color:var(--ink);
+  letter-spacing:.01em;
+}
+.mini-en{display:block;margin-top:4px;padding-left:1px;font-size:5.8px;font-weight:700;letter-spacing:.13em;color:#A3828D;}
+.swatches{flex:1;min-width:0;display:flex;align-items:center;gap:5px;}
+.swatch{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;}
+.chip{
+  position:relative;
+  display:block;
+  width:100%;
+  height:19px;
+  border-radius:9px;
+  border:1px solid rgba(255,255,255,.65);
+  box-shadow:0 2px 4px rgba(91,70,86,.10), inset 0 1px 0 rgba(255,255,255,.45);
+}
+.chip::after{
+  content:"";
+  position:absolute;
+  left:5px;top:2.5px;
+  width:44%;height:4px;
+  border-radius:99px;
+  background:rgba(255,255,255,.55);
+}
+.sw-name{font-size:8.5px;line-height:1.05;color:#7A5B68;white-space:nowrap;font-weight:500;}
+.sw-hex{font-size:8.5px;line-height:1.05;color:#5B4656;white-space:nowrap;font-weight:700;letter-spacing:.01em;}
+.motion-list{flex:1;min-width:0;display:flex;align-items:center;gap:6px;}
+.motion-tile{
+  flex:1 1 0;
+  min-width:0;
+  height:46px;
+  padding:4px 3px;
+  border-radius:15px;
+  border:1.5px solid rgba(255,255,255,.92);
+  box-shadow:0 2px 5px rgba(91,70,86,.06), inset 0 1px 0 rgba(255,255,255,.75);
+  display:flex;
+  align-items:center;
+  gap:3px;
+  overflow:hidden;
+}
+.motion-tile:nth-child(1){background:linear-gradient(150deg,#E7FBF4 0%,#C9F4E7 100%);}
+.motion-tile:nth-child(2){background:linear-gradient(150deg,#FFF8DA 0%,#FFEAAE 100%);}
+.motion-tile:nth-child(3){background:linear-gradient(150deg,#F2EDFF 0%,#DED4FF 100%);}
+.motion-tile:nth-child(4){background:linear-gradient(150deg,#E9F7FF 0%,#CFEDFF 100%);}
+.motion-ico{flex:0 0 23px;width:23px;height:23px;display:grid;place-items:center;}
+.motion-ico svg{display:block;width:22px;height:22px;}
+.motion-copy{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.motion-copy b{font-family:var(--font-display);font-weight:400;font-size:10.5px;line-height:1;color:var(--ink);white-space:nowrap;letter-spacing:.01em;}
+.motion-copy span{font-size:6px;font-weight:700;line-height:1;color:rgba(91,70,86,.56);letter-spacing:.05em;white-space:nowrap;}
+
+/* ---------- extra fun ---------- */
+.extras{flex:none;margin-top:8px;}
+.extra-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;height:92px;}
+.extra-card{
+  position:relative;
+  height:92px;
+  padding:9px 10px 8px;
+  border-radius:22px;
+  border:1.5px solid rgba(255,255,255,.95);
+  box-shadow:0 5px 12px rgba(91,70,86,.08), inset 0 1px 0 #fff;
+  overflow:hidden;
+}
+.extra-card.c1{background:radial-gradient(80px 60px at 100% 100%, rgba(255,255,255,.45) 0%, rgba(255,255,255,0) 70%), linear-gradient(150deg,#F4FFF9 0%,#DDF8EE 100%);}
+.extra-card.c2{background:radial-gradient(80px 60px at 100% 100%, rgba(255,255,255,.42) 0%, rgba(255,255,255,0) 70%), linear-gradient(150deg,#FAF6FF 0%,#EBE2FF 100%);}
+.extra-card.c3{background:radial-gradient(80px 60px at 100% 100%, rgba(255,255,255,.5) 0%, rgba(255,255,255,0) 70%), linear-gradient(150deg,#FFFCF0 0%,#FFEFCF 100%);}
+.extra-head{display:flex;align-items:center;gap:6px;height:30px;margin-bottom:3px;}
+.extra-ic{flex:0 0 30px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.7);}
+.c1 .extra-ic{background:#CFF4E8;}
+.c2 .extra-ic{background:#DED4FF;}
+.c3 .extra-ic{background:#FFE7A9;}
+.extra-ic svg{display:block;width:28px;height:28px;}
+.extra-copy{min-width:0;}
+.extra-kicker{display:flex;align-items:center;gap:3px;font-size:7.5px;font-weight:700;line-height:1;letter-spacing:.06em;white-space:nowrap;}
+.extra-kicker::before{content:"";width:4px;height:4px;border-radius:50%;background:currentColor;flex:none;}
+.c1 .extra-kicker{color:#2F8C7A;}
+.c2 .extra-kicker{color:#7461BF;}
+.c3 .extra-kicker{color:#A5742C;}
+.extra-copy h3{
+  margin:4px 0 0;
+  font-family:var(--font-display);
+  font-weight:400;
+  font-size:13px;
+  line-height:1.05;
+  color:var(--ink);
+  letter-spacing:.01em;
+  white-space:nowrap;
+}
+.extra-card p{
+  margin:0;
+  font-size:9.4px;
+  line-height:1.48;
+  color:#765866;
+  letter-spacing:.005em;
+}
+
+/* ---------- footer ---------- */
+.footer{
+  flex:none;
+  height:22px;
+  margin-top:8px;
+  padding-top:6px;
+  border-top:1px dashed rgba(214,120,130,.35);
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:10px;
+  white-space:nowrap;
+}
+.foot-left{display:flex;align-items:center;gap:5px;font-size:8.5px;line-height:1.2;font-weight:500;color:#96737F;letter-spacing:.07em;}
+.foot-dot{width:5px;height:5px;border-radius:50%;background:#FF8B8B;box-shadow:0 0 0 2px rgba(255,139,139,.18);display:inline-block;flex:none;}
+.foot-right{font-size:6.4px;line-height:1.2;font-weight:700;letter-spacing:.13em;color:#A98792;padding-top:1px;}
+</style>
+</head>
+<body>
+
+<!-- ===== shared gradients, filters & characters ===== -->
+<svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="ftSoft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+    <filter id="ftBlur2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2"/></filter>
+
+    <linearGradient id="gradChefBody" x1="30%" y1="5%" x2="70%" y2="95%">
+      <stop offset="0" stop-color="#FFE9D3"/><stop offset=".42" stop-color="#FFC69F"/><stop offset="1" stop-color="#F39A7A"/>
+    </linearGradient>
+    <linearGradient id="gradChefBelly" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0" stop-color="#FFF8ED"/><stop offset="1" stop-color="#FFE7CC"/>
+    </linearGradient>
+    <linearGradient id="gradChefLimb" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0" stop-color="#FFCAA8"/><stop offset="1" stop-color="#F1997A"/>
+    </linearGradient>
+    <linearGradient id="gradChefHat" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#FFF9EF"/><stop offset="1" stop-color="#FFE9D4"/>
+    </linearGradient>
+    <linearGradient id="gradChefBand" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0" stop-color="#FFF6E7"/><stop offset="1" stop-color="#FFE2C8"/>
+    </linearGradient>
+
+    <linearGradient id="gradGrapeBody" x1="30%" y1="5%" x2="70%" y2="95%">
+      <stop offset="0" stop-color="#E6DFFF"/><stop offset=".42" stop-color="#C6B7FF"/><stop offset="1" stop-color="#9F8AF2"/>
+    </linearGradient>
+    <linearGradient id="gradGrapeBelly" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0" stop-color="#FAF5FF"/><stop offset="1" stop-color="#EADFFF"/>
+    </linearGradient>
+    <linearGradient id="gradGrapeLimb" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0" stop-color="#CDBEFF"/><stop offset="1" stop-color="#A28DF4"/>
+    </linearGradient>
+    <linearGradient id="gradGrapeBow" x1="30%" y1="0%" x2="70%" y2="100%">
+      <stop offset="0" stop-color="#DCD2FF"/><stop offset="1" stop-color="#AD98F6"/>
+    </linearGradient>
+
+    <linearGradient id="gradMintBody" x1="30%" y1="5%" x2="70%" y2="95%">
+      <stop offset="0" stop-color="#E2FFF8"/><stop offset=".42" stop-color="#B7F3E5"/><stop offset="1" stop-color="#87DFC9"/>
+    </linearGradient>
+    <linearGradient id="gradMintBelly" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0" stop-color="#F6FFFB"/><stop offset="1" stop-color="#DFFAF0"/>
+    </linearGradient>
+    <linearGradient id="gradMintLimb" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0" stop-color="#CBF9ED"/><stop offset="1" stop-color="#8CE2CD"/>
+    </linearGradient>
+    <linearGradient id="gradRingPink" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0" stop-color="#FFB7B5"/><stop offset="1" stop-color="#F58A95"/>
+    </linearGradient>
+
+    <linearGradient id="gradMiniBlueBody" x1="30%" y1="0%" x2="70%" y2="100%">
+      <stop offset="0" stop-color="#D6F4FF"/><stop offset=".45" stop-color="#A2DDFF"/><stop offset="1" stop-color="#70C4F0"/>
+    </linearGradient>
+    <linearGradient id="gradMiniBlueLimb" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0" stop-color="#A6DEFF"/><stop offset="1" stop-color="#76C6EE"/>
+    </linearGradient>
+    <linearGradient id="gradMiniPinkBody" x1="30%" y1="0%" x2="70%" y2="100%">
+      <stop offset="0" stop-color="#FFD2CE"/><stop offset=".48" stop-color="#FF8F8E"/><stop offset="1" stop-color="#EC6D7D"/>
+    </linearGradient>
+    <linearGradient id="gradMiniPinkLimb" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0" stop-color="#FFA9AB"/><stop offset="1" stop-color="#F17A87"/>
+    </linearGradient>
+  </defs>
+
+  <!-- hero seal: chef hat, wink, neckerchief, wooden spoon -->
+  <symbol id="sealChef" viewBox="0 0 200 196">
+    <ellipse cx="100" cy="184" rx="60" ry="8.5" fill="#9C5A50" opacity=".24" filter="url(#ftSoft)"/>
+    <path d="M53 158 C39 163 31 176 40 183 C50 189 62 178 68 165 Z" fill="#F3A181" stroke="#E18A6B" stroke-width="1" stroke-opacity=".45"/>
+    <path d="M147 158 C161 163 169 176 160 183 C150 189 138 178 132 165 Z" fill="#F3A181" stroke="#E18A6B" stroke-width="1" stroke-opacity=".45"/>
+    <g transform="translate(176 76) rotate(22)">
+      <rect x="-3.6" y="9" width="7.2" height="54" rx="3.6" fill="#E8B47B"/>
+      <ellipse cx="0" cy="0" rx="11.5" ry="14.5" fill="#F9D4A3" stroke="#DEA66B" stroke-width="1.2"/>
+      <ellipse cx="-3.6" cy="-5.2" rx="3.6" ry="5.6" fill="#FFF4E2" opacity=".75" transform="rotate(-20 -3.6 -5.2)"/>
+    </g>
+    <path d="M100 42 C140 42 167 71 167 111 C167 151 141 178 100 178 C59 178 33 151 33 111 C33 71 60 42 100 42 Z" fill="url(#gradChefBody)" stroke="#E28B6C" stroke-width="1.4" stroke-opacity=".5"/>
+    <path d="M52 153 C65 169 82 175 100 175 C118 175 135 169 148 153" fill="none" stroke="#FFEBD5" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+    <ellipse cx="100" cy="136" rx="41" ry="36" fill="url(#gradChefBelly)" opacity=".95"/>
+    <path d="M61 69 C70 56 85 50 99 50" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" opacity=".62"/>
+    <ellipse cx="128" cy="57" rx="11" ry="5" fill="#FFFFFF" opacity=".38" transform="rotate(26 128 57)"/>
+    <ellipse cx="49" cy="126" rx="4" ry="10" fill="#FFFFFF" opacity=".28" transform="rotate(18 49 126)"/>
+    <path d="M65 145 C80 157 120 157 135 145 C132 157 118 166 100 167 C82 166 68 157 65 145 Z" fill="#FFE27A" stroke="#F1C95E" stroke-width="1"/>
+    <path d="M80 153 C90 158 111 158 121 153" fill="none" stroke="#FFF8DC" stroke-width="2.2" stroke-linecap="round" opacity=".85"/>
+    <circle cx="93" cy="161" r="1.8" fill="#FFF9E8" opacity=".9"/>
+    <circle cx="108" cy="162" r="1.4" fill="#FFF9E8" opacity=".9"/>
+    <path d="M50 124 C37 123 25 132 23 142 C22 150 31 154 40 150 C50 145 59 137 63 130 Z" fill="url(#gradChefLimb)" stroke="#E08A6C" stroke-width="1" stroke-opacity=".4"/>
+    <path d="M32 137 C37 131 45 129 52 129" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" opacity=".35"/>
+    <path d="M150 125 C164 119 178 108 183 97 C186 89 178 85 172 92 C164 101 155 113 146 121 Z" fill="url(#gradChefLimb)" stroke="#E08A6C" stroke-width="1" stroke-opacity=".4"/>
+    <ellipse cx="56" cy="120" rx="13" ry="7.5" fill="#F47C82" opacity=".36" filter="url(#ftBlur2)"/>
+    <ellipse cx="145" cy="120" rx="13" ry="7.5" fill="#F47C82" opacity=".36" filter="url(#ftBlur2)"/>
+    <ellipse cx="75" cy="104" rx="8.6" ry="11.2" fill="#4D374A"/>
+    <ellipse cx="75" cy="106.5" rx="5.5" ry="6.5" fill="#76536A" opacity=".55"/>
+    <circle cx="71.7" cy="99.3" r="3.4" fill="#FFFFFF"/>
+    <circle cx="78.5" cy="108" r="1.7" fill="#FFFFFF" opacity=".72"/>
+    <path d="M116 104 Q126 92 136 103" fill="none" stroke="#4D374A" stroke-width="4.4" stroke-linecap="round"/>
+    <path d="M135.8 101.6 L141 97.6" stroke="#4D374A" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M141 88 C142 92 144 94 148 95 C144 96 142 98 141 102 C140 98 138 96 134 95 C138 94 140 92 141 88 Z" fill="#FFE27A"/>
+    <path d="M94 114 Q100 110 106 114 Q103 120 100 121.5 Q97 120 94 114 Z" fill="#8B5A67" opacity=".9"/>
+    <ellipse cx="98.5" cy="114.5" rx="2.2" ry="1" fill="#FFFFFF" opacity=".45"/>
+    <path d="M87 126 Q100 142 113 126 Q100 130 87 126 Z" fill="#6B4054"/>
+    <path d="M93 133 Q100 128.5 107 133 Q100 140 93 133 Z" fill="#FF8B8B"/>
+    <g fill="#D98170" opacity=".55">
+      <circle cx="49" cy="110" r="1.2"/><circle cx="44" cy="115" r="1.2"/><circle cx="48" cy="120" r="1.2"/>
+      <circle cx="151" cy="110" r="1.2"/><circle cx="156" cy="115" r="1.2"/><circle cx="152" cy="120" r="1.2"/>
+    </g>
+    <path d="M64 50 C49 48 44 32 57 24 C57 11 75 5 88 12 C96 1 119 1 127 12 C141 9 153 22 147 34 C152 42 145 51 134 51 L72 51 C68 51 65 51 64 50 Z" fill="url(#gradChefHat)" stroke="#EBCBA9" stroke-width="1.3"/>
+    <path d="M82 48 C79 36 82 23 89 14" fill="none" stroke="#F0D2B5" stroke-width="1.5" stroke-linecap="round" opacity=".7"/>
+    <path d="M116 48 C118 35 116 22 109 13" fill="none" stroke="#F0D2B5" stroke-width="1.5" stroke-linecap="round" opacity=".7"/>
+    <path d="M65 28 C68 18 79 11 90 13" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+    <rect x="61" y="40" width="78" height="15" rx="7.5" fill="url(#gradChefBand)" stroke="#EBCBA9" stroke-width="1.2"/>
+    <path d="M72 45 H128" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" opacity=".6"/>
+    <path d="M124 46 C121 42 114 45 116 50 C117 54 124 58 124 58 C124 58 131 54 132 50 C134 45 127 42 124 46 Z" fill="#FF8B8B"/>
+    <path d="M120 44 Q124 41 128 44" fill="none" stroke="#8EDDC9" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="121.5" cy="49" r="1.2" fill="#FFFFFF" opacity=".8"/>
+  </symbol>
+
+  <!-- grape seal: soft bow, sleepy smiling eyes, candy heart -->
+  <symbol id="sealGrape" viewBox="0 0 200 196">
+    <ellipse cx="100" cy="184" rx="58" ry="8.5" fill="#5C4A9E" opacity=".22" filter="url(#ftSoft)"/>
+    <path d="M53 158 C39 163 31 176 40 183 C50 189 62 178 68 165 Z" fill="#AE99F3" stroke="#8B76DE" stroke-width="1" stroke-opacity=".45"/>
+    <path d="M147 158 C161 163 169 176 160 183 C150 189 138 178 132 165 Z" fill="#AE99F3" stroke="#8B76DE" stroke-width="1" stroke-opacity=".45"/>
+    <path d="M100 42 C140 42 167 71 167 111 C167 151 141 178 100 178 C59 178 33 151 33 111 C33 71 60 42 100 42 Z" fill="url(#gradGrapeBody)" stroke="#8A75D9" stroke-width="1.4" stroke-opacity=".5"/>
+    <path d="M52 153 C65 169 82 175 100 175 C118 175 135 169 148 153" fill="none" stroke="#F1EAFF" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+    <ellipse cx="100" cy="136" rx="41" ry="36" fill="url(#gradGrapeBelly)" opacity=".94"/>
+    <path d="M61 69 C70 56 85 50 99 50" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" opacity=".6"/>
+    <ellipse cx="128" cy="57" rx="11" ry="5" fill="#FFFFFF" opacity=".34" transform="rotate(26 128 57)"/>
+    <path d="M53 125 C39 120 20 103 14 90 C10 81 19 75 27 83 C36 93 46 106 58 116 Z" fill="url(#gradGrapeLimb)" stroke="#8873DA" stroke-width="1" stroke-opacity=".4"/>
+    <path d="M21 86 C26 92 33 99 40 105" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" opacity=".35"/>
+    <path d="M148 127 C163 129 178 139 180 150 C181 158 172 161 163 156 C153 151 146 143 142 136 Z" fill="url(#gradGrapeLimb)" stroke="#8873DA" stroke-width="1" stroke-opacity=".4"/>
+    <g transform="rotate(-14 168 150)">
+      <path d="M168 159 C156 149 150 141 155 135 C159 130 166 133 168 138 C170 133 177 130 181 135 C186 141 180 149 168 159 Z" fill="#FF9FB4" stroke="#EF7D99" stroke-width="1"/>
+      <ellipse cx="160.5" cy="139.5" rx="4" ry="2.5" fill="#FFFFFF" opacity=".65" transform="rotate(-34 160.5 139.5)"/>
+    </g>
+    <ellipse cx="56" cy="120" rx="13.5" ry="7.5" fill="#F47C8C" opacity=".4" filter="url(#ftBlur2)"/>
+    <ellipse cx="145" cy="120" rx="13.5" ry="7.5" fill="#F47C8C" opacity=".4" filter="url(#ftBlur2)"/>
+    <path d="M64 103 Q74 94 84 103" fill="none" stroke="#473347" stroke-width="4.2" stroke-linecap="round"/>
+    <path d="M116 103 Q126 94 136 103" fill="none" stroke="#473347" stroke-width="4.2" stroke-linecap="round"/>
+    <path d="M63 102 L58.5 98.5 M137 102 L141.5 98.5" stroke="#473347" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M94 113 Q100 109.5 106 113 Q103 118.5 100 120 Q97 118.5 94 113 Z" fill="#7A4E66" opacity=".9"/>
+    <path d="M93 124.2 Q96.5 130.4 100 124.6 Q103.5 130.4 107 124.2" fill="none" stroke="#5F3E54" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <g fill="#CD7E88" opacity=".55">
+      <circle cx="49" cy="110" r="1.2"/><circle cx="44" cy="115" r="1.2"/><circle cx="48" cy="120" r="1.2"/>
+      <circle cx="151" cy="110" r="1.2"/><circle cx="156" cy="115" r="1.2"/><circle cx="152" cy="120" r="1.2"/>
+    </g>
+    <path d="M136 51 C128 58 122 67 119 75 L131 70 Z" fill="#9C87EE"/>
+    <path d="M142 51 C149 58 156 66 161 74 L149 69 Z" fill="#9C87EE"/>
+    <path d="M137 48 C122 28 105 34 109 48 C112 59 125 60 136 54 Z" fill="url(#gradGrapeBow)" stroke="#8B77DD" stroke-width="1.2"/>
+    <path d="M141 48 C156 28 173 34 169 48 C166 59 153 60 142 54 Z" fill="url(#gradGrapeBow)" stroke="#8B77DD" stroke-width="1.2"/>
+    <path d="M113 43 C118 38 126 39 131 44" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+    <path d="M167 43 C162 38 154 39 149 44" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+    <ellipse cx="139" cy="51" rx="7.5" ry="8.5" fill="#A08CF2" stroke="#8772DA" stroke-width="1"/>
+    <ellipse cx="136.7" cy="47.8" rx="2.3" ry="2.8" fill="#FFFFFF" opacity=".45" transform="rotate(-25 136.7 47.8)"/>
+  </symbol>
+
+  <!-- mint seal: star eyes, starfish clip, striped swim ring -->
+  <symbol id="sealMint" viewBox="0 0 200 196">
+    <ellipse cx="100" cy="184" rx="58" ry="8.5" fill="#3C8F80" opacity=".2" filter="url(#ftSoft)"/>
+    <path d="M53 124 C39 119 20 102 14 89 C10 80 19 75 27 83 C36 93 46 105 58 115 Z" fill="url(#gradMintLimb)" stroke="#62C5B0" stroke-width="1" stroke-opacity=".4"/>
+    <path d="M21 85 C26 91 33 99 40 105" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" opacity=".4"/>
+    <path d="M147 124 C161 119 180 102 186 89 C190 80 181 75 173 83 C164 93 154 105 142 115 Z" fill="url(#gradMintLimb)" stroke="#62C5B0" stroke-width="1" stroke-opacity=".4"/>
+    <path d="M179 85 C174 91 167 99 160 105" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" opacity=".4"/>
+    <path d="M100 42 C140 42 167 71 167 111 C167 151 141 178 100 178 C59 178 33 151 33 111 C33 71 60 42 100 42 Z" fill="url(#gradMintBody)" stroke="#62C3AF" stroke-width="1.4" stroke-opacity=".5"/>
+    <path d="M52 153 C65 169 82 175 100 175 C118 175 135 169 148 153" fill="none" stroke="#F0FFF9" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+    <ellipse cx="100" cy="136" rx="41" ry="36" fill="url(#gradMintBelly)" opacity=".94"/>
+    <path d="M61 69 C70 56 85 50 99 50" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" opacity=".68"/>
+    <ellipse cx="128" cy="57" rx="11" ry="5" fill="#FFFFFF" opacity=".4" transform="rotate(26 128 57)"/>
+    <path d="M61 45 L63.82 52.12 L71.46 52.6 L65.56 57.48 L67.47 64.9 L61 60.8 L54.53 64.9 L56.44 57.48 L50.54 52.6 L58.18 52.12 Z" fill="#FFE27A" stroke="#EFC24B" stroke-width="1.1" stroke-linejoin="round"/>
+    <circle cx="61" cy="55.6" r="1.6" fill="#FFF8DF" opacity=".85"/>
+    <circle cx="190" cy="77" r="3.3" fill="#9EDCFF" stroke="#FFFFFF" stroke-width=".8" opacity=".95"/>
+    <circle cx="184" cy="66" r="2.1" fill="#9EDCFF" stroke="#FFFFFF" stroke-width=".7" opacity=".9"/>
+    <circle cx="193" cy="66" r="1.4" fill="#FFE27A" opacity=".9"/>
+    <ellipse cx="55" cy="121" rx="13.5" ry="7.5" fill="#F47C8C" opacity=".4" filter="url(#ftBlur2)"/>
+    <ellipse cx="145" cy="121" rx="13.5" ry="7.5" fill="#F47C8C" opacity=".4" filter="url(#ftBlur2)"/>
+    <ellipse cx="75" cy="104" rx="9.4" ry="12" fill="#4D374A"/>
+    <ellipse cx="75" cy="106.8" rx="6" ry="6.8" fill="#76536A" opacity=".55"/>
+    <circle cx="71.2" cy="98.8" r="3.8" fill="#FFFFFF"/>
+    <path d="M79.2 105.2 l1.2 2.8 2.8 1.2 -2.8 1.2 -1.2 2.8 -1.2 -2.8 -2.8 -1.2 2.8 -1.2 Z" fill="#FFFFFF" opacity=".95"/>
+    <ellipse cx="125" cy="104" rx="9.4" ry="12" fill="#4D374A"/>
+    <ellipse cx="125" cy="106.8" rx="6" ry="6.8" fill="#76536A" opacity=".55"/>
+    <circle cx="121.2" cy="98.8" r="3.8" fill="#FFFFFF"/>
+    <path d="M129.2 105.2 l1.2 2.8 2.8 1.2 -2.8 1.2 -1.2 2.8 -1.2 -2.8 -2.8 -1.2 2.8 -1.2 Z" fill="#FFFFFF" opacity=".95"/>
+    <path d="M65.5 96 L61.8 91.8 M134.5 96 L138.2 91.8" stroke="#4D374A" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M94 114 Q100 110 106 114 Q103 120 100 121.5 Q97 120 94 114 Z" fill="#4E7B72" opacity=".9"/>
+    <ellipse cx="98.5" cy="114.5" rx="2.2" ry="1" fill="#FFFFFF" opacity=".45"/>
+    <path d="M90 124 Q100 138 110 124 Q100 128 90 124 Z" fill="#4D6D68"/>
+    <path d="M95.5 130 Q100 126.5 104.5 130 Q100 136 95.5 130 Z" fill="#FF9FA7"/>
+    <g fill="#5BBBA8" opacity=".55">
+      <circle cx="48" cy="111" r="1.2"/><circle cx="43" cy="116" r="1.2"/><circle cx="47" cy="121" r="1.2"/>
+      <circle cx="152" cy="111" r="1.2"/><circle cx="157" cy="116" r="1.2"/><circle cx="153" cy="121" r="1.2"/>
+    </g>
+    <ellipse cx="100" cy="158" rx="64" ry="16" fill="none" stroke="#A65B67" stroke-width="22" opacity=".22" filter="url(#ftSoft)"/>
+    <ellipse cx="100" cy="153" rx="64" ry="16" fill="none" stroke="url(#gradRingPink)" stroke-width="21"/>
+    <ellipse cx="100" cy="153" rx="64" ry="16" fill="none" stroke="#FFF4E7" stroke-width="21" stroke-dasharray="13 19" stroke-dashoffset="5" opacity=".95"/>
+    <ellipse cx="100" cy="153" rx="64" ry="16" fill="none" stroke="#FFD4D4" stroke-width="1.8" opacity=".55"/>
+    <path d="M43 144 C57 133 82 127 109 126.5" fill="none" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" opacity=".6"/>
+    <path d="M152 164 C142 170 129 174 116 175" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".28"/>
+  </symbol>
+
+  <!-- tiny battle seals -->
+  <symbol id="miniBlue" viewBox="0 0 64 64">
+    <ellipse cx="9" cy="38" rx="6" ry="8.6" transform="rotate(28 9 38)" fill="url(#gradMiniBlueLimb)" stroke="#5FA7CE" stroke-opacity=".45" stroke-width="1"/>
+    <ellipse cx="55" cy="38" rx="6" ry="8.6" transform="rotate(-28 55 38)" fill="url(#gradMiniBlueLimb)" stroke="#5FA7CE" stroke-opacity=".45" stroke-width="1"/>
+    <ellipse cx="32" cy="36" rx="23.5" ry="22.5" fill="url(#gradMiniBlueBody)" stroke="#5FA5CC" stroke-opacity=".5" stroke-width="1.2"/>
+    <ellipse cx="32" cy="45.5" rx="13.5" ry="11" fill="#F1FBFF" opacity=".8"/>
+    <path d="M15 28 C18.5 19.5 25.5 15.3 34 14.6" fill="none" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" opacity=".62"/>
+    <ellipse cx="23.5" cy="34" rx="3.4" ry="4.6" fill="#4D374A"/>
+    <ellipse cx="40.5" cy="34" rx="3.4" ry="4.6" fill="#4D374A"/>
+    <circle cx="22.2" cy="32.4" r="1.35" fill="#FFFFFF"/>
+    <circle cx="39.2" cy="32.4" r="1.35" fill="#FFFFFF"/>
+    <circle cx="24.7" cy="35.7" r=".7" fill="#FFFFFF" opacity=".7"/>
+    <circle cx="41.7" cy="35.7" r=".7" fill="#FFFFFF" opacity=".7"/>
+    <ellipse cx="15" cy="41.2" rx="5.3" ry="3.2" fill="#FF98A7" opacity=".52"/>
+    <ellipse cx="49" cy="41.2" rx="5.3" ry="3.2" fill="#FF98A7" opacity=".52"/>
+    <path d="M27.6 41.3 Q30 45.2 32 42 Q34 45.2 36.4 41.3" fill="none" stroke="#4D374A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="miniPink" viewBox="0 0 64 64">
+    <ellipse cx="9" cy="38" rx="6" ry="8.6" transform="rotate(28 9 38)" fill="url(#gradMiniPinkLimb)" stroke="#D26A78" stroke-opacity=".45" stroke-width="1"/>
+    <ellipse cx="55" cy="38" rx="6" ry="8.6" transform="rotate(-28 55 38)" fill="url(#gradMiniPinkLimb)" stroke="#D26A78" stroke-opacity=".45" stroke-width="1"/>
+    <ellipse cx="32" cy="36" rx="23.5" ry="22.5" fill="url(#gradMiniPinkBody)" stroke="#DA6674" stroke-opacity=".5" stroke-width="1.2"/>
+    <ellipse cx="32" cy="45.5" rx="13.5" ry="11" fill="#FFF3EC" opacity=".82"/>
+    <path d="M15 28 C18.5 19.5 25.5 15.3 34 14.6" fill="none" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" opacity=".55"/>
+    <path d="M32 15 C28.6 9.8 22.5 9.4 23.5 5.2 C27.5 3.6 31 7 32 11 C33 7 36.5 3.6 40.5 5.2 C41.5 9.4 35.4 9.8 32 15 Z" fill="#A6EFDD" stroke="#6ECBB8" stroke-width=".8"/>
+    <ellipse cx="23.5" cy="34" rx="3.4" ry="4.4" fill="#4D374A"/>
+    <ellipse cx="40.5" cy="34" rx="3.4" ry="4.4" fill="#4D374A"/>
+    <circle cx="22.2" cy="32.5" r="1.3" fill="#FFFFFF"/>
+    <circle cx="39.2" cy="32.5" r="1.3" fill="#FFFFFF"/>
+    <ellipse cx="15" cy="41.2" rx="5.3" ry="3.2" fill="#FF6F84" opacity=".48"/>
+    <ellipse cx="49" cy="41.2" rx="5.3" ry="3.2" fill="#FF6F84" opacity=".48"/>
+    <path d="M18 28.2 L27 30.4 M46 28.2 L37 30.4" stroke="#4D374A" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M28.2 45.4 Q32 41.5 35.8 45.4" fill="none" stroke="#4D374A" stroke-width="1.9" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<main class="board" aria-label="词汇豹豹 方案 C 软糖盲盒铺 风格提案板">
+  <div class="tape" aria-hidden="true"></div>
+  <div class="page">
+
+    <!-- ===== 顶部 ===== -->
+    <header class="hero">
+      <div class="topbar">
+        <div class="brand">
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="11.5" fill="#FFE27A"/>
+            <path d="M6.3 11.8 C6.3 8 8.7 5.8 12 5.8 C15.3 5.8 17.7 8 17.7 11.8 C17.7 15.7 15.3 18.2 12 18.2 C8.7 18.2 6.3 15.7 6.3 11.8 Z" fill="#FFB489" stroke="#F29A78" stroke-width=".8"/>
+            <path d="M7.5 8.3 C6.3 7.8 6.1 6.2 7.3 5.8 C7.6 4.7 9 4.5 9.7 5.2 C10.5 4.2 12.2 4.2 12.6 4.9 C13 4.2 14.7 4.2 15.5 5.2 C16.2 4.5 17.6 4.7 17.9 5.8 C19.1 6.2 18.9 7.8 17.7 8.3 L17.7 9.8 L7.5 9.8 Z" fill="#FFFDF7" stroke="#EFD5BD" stroke-width=".6"/>
+            <rect x="7.4" y="8.7" width="10.4" height="2.1" rx="1.05" fill="#FFF0DE"/>
+            <circle cx="9.9" cy="12.7" r="1.05" fill="#4D374A"/>
+            <circle cx="14.1" cy="12.7" r="1.05" fill="#4D374A"/>
+            <circle cx="9.55" cy="12.3" r=".35" fill="#FFFFFF"/>
+            <circle cx="13.75" cy="12.3" r=".35" fill="#FFFFFF"/>
+            <path d="M10.6 15 Q12 16.3 13.4 15" fill="none" stroke="#6B4054" stroke-width=".9" stroke-linecap="round"/>
+            <ellipse cx="8.3" cy="14.7" rx="1.2" ry=".7" fill="#FF8B8B" opacity=".5"/>
+            <ellipse cx="15.6" cy="14.7" rx="1.2" ry=".7" fill="#FF8B8B" opacity=".5"/>
+          </svg>
+          <b>词汇豹豹</b>
+          <span class="brand-en">WORD PALS</span>
+        </div>
+        <div class="top-mid">美术方向提案</div>
+        <div class="top-right">STYLE BOARD<b>03</b></div>
+      </div>
+
+      <div class="hero-main">
+        <div class="concept-badge" aria-label="方案 C">
+          <span class="num">方案</span>
+          <span class="letter">C</span>
+        </div>
+        <div class="title-block">
+          <div class="kicker">
+            <span class="en">GUMMY BLIND BOX SHOP</span>
+            <span class="sep"></span>
+            <span class="cn">软糖质感 · 奶油粉彩 · 掌心潮玩</span>
+          </div>
+          <h1>软糖盲盒铺</h1>
+          <p class="tagline">把单词揉进软糖里，Q 弹记住每一个。</p>
+          <i class="title-spark" aria-hidden="true"></i>
+        </div>
+        <div class="stamp" aria-hidden="true">
+          <span class="stamp-top">SQUISHY</span>
+          <b>Q弹</b>
+          <span class="stamp-bottom">可捏 · 可收集</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== 01 角色 ===== -->
+    <section class="chars" aria-label="软糖海豹家族">
+      <div class="sec-head">
+        <span class="sec-index">01</span>
+        <h2>软糖海豹家族</h2>
+        <span class="sec-en">GUMMY SEAL CREW</span>
+        <span class="sec-note">圆滚滚 / 软乎乎 / 高光果冻感</span>
+      </div>
+      <div class="seal-grid">
+        <article class="seal-card grape">
+          <i class="sp sp1" aria-hidden="true"></i><i class="sp sp2" aria-hidden="true"></i>
+          <svg class="seal-art" viewBox="0 0 200 196" role="img" aria-label="葡萄果冻色 Q 版海豹葡葡，头戴软糖蝴蝶结，眯眼微笑，挥动鳍肢并捧着一颗粉色糖果心">
+            <use href="#sealGrape" width="200" height="196"/>
+          </svg>
+          <div class="seal-plate">
+            <b>葡葡<i>蝴蝶结</i></b>
+            <span>眯眼笑 · 葡萄果冻色</span>
+          </div>
+        </article>
+
+        <article class="seal-card hero">
+          <i class="sp sp1" aria-hidden="true"></i><i class="sp sp2" aria-hidden="true"></i>
+          <svg class="seal-art" viewBox="0 0 200 196" role="img" aria-label="蜜桃奶油色 Q 版海豹主厨奶盖，戴蓬松厨师帽和黄油色小领巾，眨眼微笑，一只鳍肢举着木勺">
+            <use href="#sealChef" width="200" height="196"/>
+          </svg>
+          <div class="seal-plate">
+            <b>奶盖<i>奶油主厨</i></b>
+            <span>厨师帽 · 眨眼 · 蜜桃色</span>
+          </div>
+        </article>
+
+        <article class="seal-card mint">
+          <i class="sp sp1" aria-hidden="true"></i><i class="sp sp2" aria-hidden="true"></i>
+          <svg class="seal-art" viewBox="0 0 200 196" role="img" aria-label="薄荷苏打色 Q 版海豹薄荷，星星眼，头戴海星发夹，腰套草莓奶油条纹泳圈，举起两只鳍肢">
+            <use href="#sealMint" width="200" height="196"/>
+          </svg>
+          <div class="seal-plate">
+            <b>薄荷<i>泳圈</i></b>
+            <span>星星眼 · 薄荷苏打色</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== 02 双玩法 ===== -->
+    <section class="plays" aria-label="双玩法糖盒小剧场">
+      <div class="sec-head">
+        <span class="sec-index">02</span>
+        <h2>双玩法 · 糖盒小剧场</h2>
+        <span class="sec-en">TWO PLAY MODES</span>
+        <span class="sec-note">同一词库，两种节奏</span>
+      </div>
+      <div class="play-grid">
+
+        <!-- 欢闹厨房 -->
+        <article class="game-card kitchen">
+          <div class="game-head">
+            <span class="game-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="17" height="17">
+                <path d="M6.2 12.4 C4.5 12.2 4 10.3 5.1 9.5 C5.1 8 6.5 7.2 7.7 7.8 C8.5 6.6 10 6.4 11.1 7.2 C12 6.3 13.6 6.4 14.3 7.5 C15.6 7 16.9 7.9 16.8 9.2 C18 10 17.5 11.9 15.9 12.2 L15.9 14.1 H6.2 Z" fill="#FFFDF8" stroke="#E4BF9B" stroke-width="1.1" stroke-linejoin="round"/>
+                <rect x="6.2" y="13.1" width="9.7" height="2.1" rx="1.05" fill="#FFF2DF"/>
+                <path d="M7.6 16.9 C7.6 18.5 8.7 19.7 10.3 19.7 H11.8 C13.4 19.7 14.5 18.5 14.5 16.9" fill="#FFF9EF" stroke="#E4BF9B" stroke-width="1.1" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <h3 class="game-title">欢闹厨房</h3>
+            <span class="game-sub">学习出餐</span>
+            <span class="game-tag">四话经营</span>
+          </div>
+          <div class="game-window">
+            <svg class="scene-art" viewBox="0 0 252 138" preserveAspectRatio="xMidYMid slice" role="img" aria-label="欢闹厨房：海豹主厨奶盖在奶油色糖果厨房里出餐，左侧听音选词卡写着 milk 牛奶，前方是草莓奶油布丁，柜台上有出餐加金币提示">
+              <defs>
+                <linearGradient id="kWall" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#FFF8EA"/><stop offset="1" stop-color="#FFE6D0"/>
+                </linearGradient>
+                <pattern id="kAwning" width="28" height="14" patternUnits="userSpaceOnUse">
+                  <rect width="14" height="9" fill="#FFB6AB"/>
+                  <rect x="14" width="14" height="9" fill="#FFF9EE"/>
+                  <circle cx="7" cy="9" r="5" fill="#FFB6AB"/>
+                  <circle cx="21" cy="9" r="5" fill="#FFF9EE"/>
+                </pattern>
+                <linearGradient id="kCounter" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#FFD0AB"/><stop offset="1" stop-color="#FFB68F"/>
+                </linearGradient>
+                <linearGradient id="kPudding" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#FFF0A8"/><stop offset="1" stop-color="#FFD35F"/>
+                </linearGradient>
+                <filter id="kSceneBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5"/></filter>
+              </defs>
+
+              <rect width="252" height="138" fill="url(#kWall)"/>
+              <circle cx="44" cy="82" r="46" fill="#FFFFFF" opacity=".22"/>
+              <circle cx="212" cy="92" r="52" fill="#FFD2B8" opacity=".22"/>
+              <g stroke="#FFFFFF" stroke-opacity=".42" stroke-width="1">
+                <path d="M0 46 H252 M0 72 H252 M0 98 H252"/>
+                <path d="M34 14 V98 M70 14 V98 M106 14 V98 M142 14 V98 M178 14 V98 M214 14 V98 M250 14 V98"/>
+              </g>
+
+              <!-- scalloped candy awning -->
+              <rect x="0" y="0" width="252" height="14" fill="url(#kAwning)"/>
+              <rect x="0" y="13" width="252" height="2" fill="#C87D6B" opacity=".14"/>
+
+              <!-- seal chef behind counter -->
+              <use href="#sealChef" x="101" y="15" width="114" height="112"/>
+
+              <!-- candy shelf -->
+              <g>
+                <rect x="220" y="30" width="23" height="6" rx="3" fill="#B7A4FF"/>
+                <rect x="220.4" y="31.2" width="12" height="1.4" rx=".7" fill="#FFFFFF" opacity=".5"/>
+                <rect x="222" y="35" width="20" height="23" rx="6" fill="#FFFDF8" opacity=".94" stroke="#EAD1C0" stroke-width="1"/>
+                <path d="M227 39 V52" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" opacity=".85"/>
+                <circle cx="229" cy="48" r="3.1" fill="#FF8B8B"/>
+                <circle cx="235.5" cy="44" r="3.1" fill="#FFE27A"/>
+                <circle cx="235" cy="51" r="2.8" fill="#A6EFDD"/>
+                <circle cx="228" cy="41.5" r="2.3" fill="#FFB489"/>
+                <circle cx="228.2" cy="47.2" r=".8" fill="#FFFFFF" opacity=".6"/>
+                <rect x="214" y="55" width="35" height="5" rx="2.5" fill="#E8B086"/>
+                <rect x="216" y="56.1" width="30" height="1.3" rx=".65" fill="#FFF3E3" opacity=".65"/>
+              </g>
+
+              <!-- floating candy heart -->
+              <g transform="translate(96 57) rotate(-12) scale(.6)">
+                <path d="M0 6 C-8 -1 -14 -7 -9 -13 C-6 -16 -1 -14 0 -10 C1 -14 6 -16 9 -13 C14 -7 8 -1 0 6 Z" fill="#FFB4C0"/>
+                <ellipse cx="-4" cy="-7" rx="2.2" ry="1.3" fill="#FFFFFF" opacity=".65" transform="rotate(-35 -4 -7)"/>
+              </g>
+
+              <!-- counter -->
+              <rect x="0" y="99" width="252" height="39" fill="url(#kCounter)"/>
+              <rect x="0" y="99" width="252" height="14" fill="#FFE0C2"/>
+              <path d="M0 113.4 H252" stroke="#F1A982" stroke-width="1.2" opacity=".45"/>
+              <path d="M0 101 H252" stroke="#FFFFFF" stroke-width="1.6" opacity=".55"/>
+              <path d="M0 107 H252" stroke="#FFFFFF" stroke-width="1" opacity=".22"/>
+              <g fill="#FFFFFF" opacity=".18">
+                <rect x="12" y="121" width="26" height="13" rx="6.5"/>
+                <rect x="44" y="121" width="26" height="13" rx="6.5"/>
+                <rect x="76" y="121" width="26" height="13" rx="6.5"/>
+                <rect x="108" y="121" width="26" height="13" rx="6.5"/>
+                <rect x="140" y="121" width="26" height="13" rx="6.5"/>
+              </g>
+
+              <!-- serve reward pill -->
+              <g>
+                <rect x="186" y="119" width="58" height="16" rx="8" fill="#FFF9E9" stroke="#FFE27A" stroke-width="1.2"/>
+                <circle cx="196" cy="127" r="5.6" fill="#FFE27A" stroke="#F1C84E" stroke-width="1"/>
+                <path d="M196 123.6 L197.1 126 L199.8 126.4 L197.9 128.2 L198.4 130.8 L196 129.6 L193.6 130.8 L194.1 128.2 L192.2 126.4 L194.9 126 Z" fill="#FFF9E9"/>
+                <text x="204.5" y="130" class="t-body" font-size="7.4" font-weight="700" fill="#8A5A4D">出餐 +10</text>
+              </g>
+
+              <!-- listening word ticket -->
+              <g transform="rotate(-2.2 48 61.5)">
+                <rect x="11" y="34" width="80" height="63" rx="13" fill="#A8614A" opacity=".16" filter="url(#kSceneBlur)"/>
+                <rect x="8" y="30" width="80" height="63" rx="13" fill="#FFFDF7" stroke="#FFFFFF" stroke-width="2"/>
+                <rect x="8" y="30" width="80" height="63" rx="13" fill="none" stroke="#FFE2C6" stroke-width="1" opacity=".85"/>
+                <rect x="34" y="23.5" width="28" height="9.5" rx="3" fill="#FFE27A" opacity=".92" transform="rotate(-3 48 28)"/>
+                <rect x="16" y="36.5" width="42" height="12" rx="6" fill="#A6EFDD"/>
+                <text x="37" y="45.2" text-anchor="middle" class="t-body" font-size="6.4" font-weight="700" fill="#3E6F66">听音选词</text>
+                <text x="18" y="68" class="t-display" font-size="20.5" fill="#5B4656">milk</text>
+                <text x="19" y="82.6" class="t-body" font-size="8.8" fill="#8B6B76">牛奶</text>
+                <circle cx="71" cy="55.5" r="10.5" fill="#FFE27A" stroke="#FFFDF6" stroke-width="2"/>
+                <path d="M66.2 53.7 h2.2 l3-2.6 v8.8 l-3-2.6 h-2.2 Z" fill="#6B4A58"/>
+                <path d="M73.6 53.1 q2.7 2.4 0 4.8 M76 51.1 q4.6 4.4 0 8.8" fill="none" stroke="#6B4A58" stroke-width="1.25" stroke-linecap="round"/>
+                <circle cx="71" cy="81" r="6.5" fill="#A6EFDD" stroke="#FFFDF6" stroke-width="1.5"/>
+                <path d="M68 81 l2 2.1 4-4.3" fill="none" stroke="#3F786C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+
+              <!-- plate + strawberry pudding -->
+              <g>
+                <g fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity=".62">
+                  <path d="M99 92 C95 85 101 80 98 72"/>
+                  <path d="M104.5 94 C100.5 87 106.5 82 103.5 75"/>
+                </g>
+                <ellipse cx="123" cy="119" rx="32" ry="4.8" fill="#A8614A" opacity=".2" filter="url(#kSceneBlur)"/>
+                <ellipse cx="123" cy="114.5" rx="36" ry="6.5" fill="#FFF9F0" stroke="#FFFFFF" stroke-width="1.5"/>
+                <ellipse cx="123" cy="113.2" rx="27" ry="4" fill="#FFEAD6" opacity=".9"/>
+                <path d="M107 113 C107 102 112 95 123 95 C134 95 139 102 139 113 Z" fill="url(#kPudding)" stroke="#E8B24B" stroke-width="1"/>
+                <path d="M109.5 108 C110 102 113 99 116 97.5" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" opacity=".55"/>
+                <ellipse cx="123" cy="96.5" rx="15.5" ry="4.3" fill="#D48B4C"/>
+                <path d="M111 98 C111 102 112 103.5 114 102.5" fill="none" stroke="#D48B4C" stroke-width="3" stroke-linecap="round"/>
+                <path d="M135 98 C135 102 134 103.5 132 102.5" fill="none" stroke="#D48B4C" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="118" cy="92" r="5.6" fill="#FFFCF4" stroke="#FFF0DC" stroke-width=".8"/>
+                <circle cx="128" cy="91" r="6.2" fill="#FFFCF4" stroke="#FFF0DC" stroke-width=".8"/>
+                <circle cx="123" cy="86.4" r="5.6" fill="#FFFDF8" stroke="#FFF0DC" stroke-width=".8"/>
+                <path d="M116 91 C117 88 119 87 121 86.5" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" opacity=".9"/>
+                <path d="M123 82 C116 77 113 72 116 68 C118.5 64.5 122.2 66 123 68.5 C123.8 66 127.5 64.5 130 68 C133 72 130 77 123 82 Z" fill="#FF8B8B" stroke="#EE6D78" stroke-width=".9"/>
+                <path d="M118 67 Q123 62.5 128 67" fill="none" stroke="#8FDECB" stroke-width="2.4" stroke-linecap="round"/>
+                <ellipse cx="119.6" cy="70.6" rx="1.8" ry="1.1" fill="#FFFFFF" opacity=".75" transform="rotate(28 119.6 70.6)"/>
+              </g>
+            </svg>
+          </div>
+        </article>
+
+        <!-- 豹豹碰碰大作战 -->
+        <article class="game-card battle">
+          <div class="game-head">
+            <span class="game-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="17" height="17">
+                <path d="M12 2.5 L14.4 8.8 L21 9.2 L15.8 13.2 L17.5 19.6 L12 16.2 L6.5 19.6 L8.2 13.2 L3 9.2 L9.6 8.8 Z" fill="#FFE27A" stroke="#FFFDF8" stroke-width="1.2" stroke-linejoin="round"/>
+                <circle cx="12" cy="12" r="3.2" fill="#FF8B8B"/>
+              </svg>
+            </span>
+            <h3 class="game-title">豹豹碰碰大作战</h3>
+            <span class="game-sub">3v3</span>
+            <span class="game-tag">先击破 3 只</span>
+          </div>
+          <div class="game-window">
+            <svg class="scene-art" viewBox="0 0 252 138" preserveAspectRatio="xMidYMid slice" role="img" aria-label="豹豹碰碰大作战：3v3 软糖海豹弹射场，看中文释义苹果选词，蓝色己方海豹 apple 被拉长发射撞上粉色对手，场上有泳圈弹柱、瞄准轨迹、击破进度和连击提示">
+              <defs>
+                <linearGradient id="bBg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#F2ECFF"/><stop offset=".55" stop-color="#E4F2FF"/><stop offset="1" stop-color="#D9FAF3"/>
+                </linearGradient>
+                <linearGradient id="bRink" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#D9F8FF"/><stop offset=".52" stop-color="#E5F0FF"/><stop offset="1" stop-color="#E6FBF4"/>
+                </linearGradient>
+                <filter id="bBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5"/></filter>
+              </defs>
+
+              <rect width="252" height="138" fill="url(#bBg)"/>
+              <circle cx="36" cy="22" r="30" fill="#FFFFFF" opacity=".3"/>
+              <circle cx="230" cy="18" r="34" fill="#FFE27A" opacity=".18"/>
+
+              <!-- bubble rink -->
+              <rect x="5" y="30" width="242" height="105" rx="18" fill="url(#bRink)" stroke="#FFFFFF" stroke-width="2"/>
+              <rect x="9" y="34" width="234" height="97" rx="14.5" fill="none" stroke="#FFFFFF" stroke-width="1" stroke-dasharray="2 5" opacity=".8"/>
+              <path d="M126 32 V134" stroke="#FFFFFF" stroke-width="1.6" stroke-dasharray="4 5" opacity=".85"/>
+              <circle cx="126" cy="83" r="21" fill="none" stroke="#FFFFFF" stroke-width="1.3" opacity=".55"/>
+              <g fill="#FFFFFF" opacity=".65">
+                <circle cx="66" cy="42" r="1.4"/><circle cx="62" cy="38" r=".8"/>
+                <circle cx="148" cy="128" r="1.2"/><circle cx="195" cy="76" r="1"/>
+                <circle cx="146" cy="38" r="1"/><circle cx="118" cy="120" r=".9"/>
+              </g>
+
+              <!-- swim-ring bumpers -->
+              <g>
+                <ellipse cx="77" cy="117" rx="12" ry="5" fill="#5A89A6" opacity=".15" filter="url(#bBlur)"/>
+                <circle cx="77" cy="113" r="11.5" fill="none" stroke="#FFB489" stroke-width="5.2"/>
+                <circle cx="77" cy="113" r="11.5" fill="none" stroke="#FFF9F0" stroke-width="5.2" stroke-dasharray="5.5 6.5" opacity=".95"/>
+                <circle cx="77" cy="113" r="4.8" fill="#D8F4FA" stroke="#F09B72" stroke-width="1.6"/>
+                <path d="M67.8 108.2 C70.5 105.4 74.2 104 78.2 103.6" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" opacity=".55"/>
+                <ellipse cx="186" cy="50" rx="11" ry="4.6" fill="#5A89A6" opacity=".14" filter="url(#bBlur)"/>
+                <circle cx="184" cy="46" r="10.6" fill="none" stroke="#FFB489" stroke-width="4.8"/>
+                <circle cx="184" cy="46" r="10.6" fill="none" stroke="#FFF9F0" stroke-width="4.8" stroke-dasharray="5 6" opacity=".95"/>
+                <circle cx="184" cy="46" r="4.4" fill="#D8F4FA" stroke="#F09B72" stroke-width="1.5"/>
+                <path d="M175.8 41.6 C178.4 39.2 181.6 37.9 185 37.6" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" opacity=".55"/>
+              </g>
+
+              <!-- drag pulls + launch trail -->
+              <path d="M58 102 C70 105 82 99 91 88" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1 5.5" opacity=".95"/>
+              <g fill="none" stroke="#FFD35F" stroke-width="2" stroke-linecap="round" opacity=".92">
+                <path d="M84 76 C76 75 68 76 61 80"/>
+                <path d="M84 82 C75 82 66 83 58 87"/>
+                <path d="M85 88 C77 89 69 91 63 95"/>
+              </g>
+              <path d="M88 77 L81 75.5 M88 82 L80.5 82 M89 87 L81.5 88.5" stroke="#FFD35F" stroke-width="2" fill="none" stroke-linecap="round" opacity=".92"/>
+
+              <!-- own team waiting -->
+              <use href="#miniBlue" x="10" y="39" width="42" height="42"/>
+              <rect x="11" y="71" width="40" height="12.5" rx="6.25" fill="#FFFDF8" stroke="#A9E4FF" stroke-width="1.2"/>
+              <text x="31" y="80.2" text-anchor="middle" class="t-display" font-size="9" fill="#5B4656">moon</text>
+              <use href="#miniBlue" x="12" y="88" width="42" height="42"/>
+              <rect x="13" y="120" width="40" height="12.5" rx="6.25" fill="#FFFDF8" stroke="#A9E4FF" stroke-width="1.2"/>
+              <text x="33" y="129.2" text-anchor="middle" class="t-display" font-size="9" fill="#5B4656">bird</text>
+
+              <!-- opponent team -->
+              <use href="#miniPink" x="201" y="35" width="44" height="44"/>
+              <use href="#miniPink" x="202" y="86" width="44" height="44"/>
+
+              <!-- selected word label -->
+              <rect x="88" y="45.5" width="42" height="13" rx="6.5" fill="#FFF9E6" stroke="#FFD35F" stroke-width="1.3"/>
+              <path d="M105 58 L109 63 L113 58 Z" fill="#FFF9E6"/>
+              <path d="M105.2 58.6 L109 62.8 L112.8 58.6" fill="none" stroke="#FFD35F" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="109" y="55.2" text-anchor="middle" class="t-display" font-size="10" fill="#6A4A2E">apple</text>
+
+              <!-- impact flash behind the collision pair -->
+              <g transform="translate(135 82)">
+                <path d="M0 -29 L7 -9 L29 0 L7 9 L0 29 L-7 9 L-29 0 L-7 -9 Z" fill="#FFF8E8" stroke="#FFE27A" stroke-width="1.4" stroke-linejoin="round"/>
+                <g transform="rotate(45)">
+                  <path d="M0 -18 L4.5 -5.5 L18 0 L4.5 5.5 L0 18 L-4.5 5.5 L-18 0 L-4.5 -5.5 Z" fill="#FFE27A" opacity=".88"/>
+                </g>
+                <circle cx="0" cy="0" r="6.5" fill="#FFFFFF" opacity=".95"/>
+              </g>
+
+              <!-- hit opponent squashed & tilted -->
+              <g transform="translate(158 84) rotate(26) scale(1.05 .84) translate(-24 -24)">
+                <use href="#miniPink" width="48" height="48"/>
+              </g>
+
+              <!-- apple seal stretched by the launch -->
+              <g transform="translate(109 84) rotate(10) scale(1.16 .9) translate(-23 -23)">
+                <use href="#miniBlue" width="46" height="46"/>
+              </g>
+
+              <!-- contact spark on top -->
+              <g transform="translate(134.5 82.5)">
+                <g fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" opacity=".95">
+                  <path d="M0 -13 V-7 M0 13 V7 M-13 0 H-7 M13 0 H7 M-9 -9 L-5.5 -5.5 M9 9 L5.5 5.5 M-9 9 L-5.5 5.5 M9 -9 L5.5 -5.5"/>
+                </g>
+                <circle cx="0" cy="0" r="3.2" fill="#FFFFFF" opacity=".95"/>
+              </g>
+
+              <!-- POP -->
+              <text x="154" y="51" text-anchor="middle" class="t-display" font-size="13.5" fill="#FF7D8C" stroke="#FFFFFF" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round" transform="rotate(6 154 51)">POP!</text>
+
+              <!-- combo -->
+              <g>
+                <rect x="126" y="117" width="54" height="15" rx="7.5" fill="#FFE27A" stroke="#FFFDF6" stroke-width="1.6"/>
+                <path d="M134 120.5 l1 2.3 2.5.3 -1.9 1.7 .6 2.4 -2.2-1.2 -2.2 1.2 .6-2.4 -1.9-1.7 2.5-.3 Z" fill="#FFFDF6"/>
+                <text x="150" y="127.2" text-anchor="middle" class="t-display" font-size="8.8" fill="#6A4A2E">连击 ×3</text>
+              </g>
+
+              <!-- meaning prompt -->
+              <g>
+                <rect x="6" y="5" width="116" height="22" rx="11" fill="#FFFDF8" stroke="#FFD1C8" stroke-width="1.2"/>
+                <circle cx="19" cy="16" r="7.4" fill="#A6EFDD"/>
+                <path d="M15.7 14.5 h1.6 l2.1-1.8 v6.6 l-2.1-1.8 h-1.6 Z" fill="#3F6F66"/>
+                <path d="M21.5 14.2 q1.7 1.8 0 3.6" fill="none" stroke="#3F6F66" stroke-width="1" stroke-linecap="round"/>
+                <text x="31" y="20.4" class="t-display" font-size="12.5" fill="#5B4656">苹果</text>
+                <circle cx="60" cy="16" r="1.1" fill="#FFB489"/>
+                <text x="65" y="18.8" class="t-body" font-size="7.2" fill="#8D6B78">看释义选词</text>
+              </g>
+
+              <!-- knockout progress -->
+              <g>
+                <rect x="178" y="5" width="69" height="22" rx="11" fill="#FFFDF8" stroke="#E3D5FF" stroke-width="1.2"/>
+                <text x="187" y="19.7" class="t-body" font-size="7.2" font-weight="700" fill="#7C658A">击破</text>
+                <circle cx="214" cy="16" r="3.3" fill="#FF8B8B" stroke="#FFFDF8" stroke-width="1"/>
+                <circle cx="223" cy="16" r="3.3" fill="#FFFDF8" stroke="#E9A3AD" stroke-width="1.2"/>
+                <circle cx="232" cy="16" r="3.3" fill="#FFFDF8" stroke="#E9A3AD" stroke-width="1.2"/>
+              </g>
+            </svg>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===== 03 配色色卡 ===== -->
+    <section class="panel palette-panel" aria-label="配色色卡">
+      <div class="mini-head">
+        <div class="mini-title"><span class="mini-num">03</span><b>配色色卡</b></div>
+        <span class="mini-en">GUMMY PALETTE</span>
+      </div>
+      <div class="swatches">
+        <div class="swatch"><span class="chip" style="background:linear-gradient(145deg,#FFFBF3,#FFE8CD)"></span><span class="sw-name">奶昔白</span><span class="sw-hex">#FFF2DD</span></div>
+        <div class="swatch"><span class="chip" style="background:linear-gradient(145deg,#FFCDAA,#FFA26F)"></span><span class="sw-name">蜜桃</span><span class="sw-hex">#FFB489</span></div>
+        <div class="swatch"><span class="chip" style="background:linear-gradient(145deg,#FFF0B0,#FFDD5E)"></span><span class="sw-name">黄油</span><span class="sw-hex">#FFE27A</span></div>
+        <div class="swatch"><span class="chip" style="background:linear-gradient(145deg,#D5FAF1,#9AEAD8)"></span><span class="sw-name">薄荷</span><span class="sw-hex">#A6EFDD</span></div>
+        <div class="swatch"><span class="chip" style="background:linear-gradient(145deg,#D8CCFF,#B7A4FF)"></span><span class="sw-name">葡萄</span><span class="sw-hex">#B7A4FF</span></div>
+        <div class="swatch"><span class="chip" style="background:linear-gradient(145deg,#D9F3FF,#9EDCFF)"></span><span class="sw-name">天空</span><span class="sw-hex">#9EDCFF</span></div>
+        <div class="swatch"><span class="chip" style="background:linear-gradient(145deg,#FFB1B1,#FF8B8B)"></span><span class="sw-name">草莓</span><span class="sw-hex">#FF8B8B</span></div>
+        <div class="swatch"><span class="chip" style="background:linear-gradient(145deg,#7C6576,#5B4656)"></span><span class="sw-name">深暖灰</span><span class="sw-hex">#5B4656</span></div>
+      </div>
+    </section>
+
+    <!-- ===== 04 动效关键词 ===== -->
+    <section class="panel motion-panel" aria-label="动效关键词">
+      <div class="mini-head">
+        <div class="mini-title"><span class="mini-num">04</span><b>动效关键词</b></div>
+        <span class="mini-en">MOTION CUES</span>
+      </div>
+      <div class="motion-list">
+        <div class="motion-tile">
+          <div class="motion-ico">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4.4 15.8c0-4 2.7-8.1 7.6-8.1s7.6 4.1 7.6 8.1c0 2.5-3.3 4.2-7.6 4.2s-7.6-1.7-7.6-4.2Z" fill="#FFB489" stroke="#FFFDF6" stroke-width="1.2"/>
+              <ellipse cx="9.2" cy="12.2" rx="2.1" ry="1.1" fill="#FFFDF6" opacity=".65" transform="rotate(-28 9.2 12.2)"/>
+              <path d="M3 19.8c2.4 1.4 4.8 1.9 7.4 1.7M16.9 21.4c2.2-.2 3.9-.8 5.1-1.8" fill="none" stroke="#FF8B96" stroke-width="1.3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="motion-copy"><b>果冻挤压回弹</b><span>SQUASH · SPRING</span></div>
+        </div>
+        <div class="motion-tile">
+          <div class="motion-ico">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="5.2" y="9.2" width="13.6" height="10.8" rx="3.2" fill="#FFE27A" stroke="#FFFDF6" stroke-width="1.2"/>
+              <rect x="4" y="6.2" width="16" height="4.4" rx="2.2" fill="#FFB489" stroke="#FFFDF6" stroke-width="1.2"/>
+              <path d="M12 6.4v13.2" stroke="#FFFDF6" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M2.2 3.4l1.1 1M20.9 2.9l-1 1.1M17.4 2l-.4 1.5" stroke="#B7A4FF" stroke-width="1.3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="motion-copy"><b>盲盒开盖啵</b><span>TWIST · POP</span></div>
+        </div>
+        <div class="motion-tile">
+          <div class="motion-ico">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="6" y="8.8" width="12" height="12" rx="4" fill="#B7A4FF" stroke="#FFFDF6" stroke-width="1.2"/>
+              <rect x="5.2" y="6" width="13.6" height="4" rx="2" fill="#FFE27A" stroke="#FFFDF6" stroke-width="1.2"/>
+              <circle cx="9.3" cy="14" r="1.7" fill="#FF8B8B"/><circle cx="14.7" cy="13.2" r="1.7" fill="#A6EFDD"/><circle cx="12" cy="17.2" r="1.7" fill="#FFE27A"/>
+            </svg>
+          </div>
+          <div class="motion-copy"><b>软糖罐连击</b><span>COMBO · FILL</span></div>
+        </div>
+        <div class="motion-tile">
+          <div class="motion-ico">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="13.2" cy="11.8" r="6.3" fill="#A6EFDD" stroke="#FFFDF6" stroke-width="1.2"/>
+              <path d="M10.2 11c0-2.1 1.4-3.5 3-3.5s3 1.4 3 3.5-1.4 3.6-3 3.6-3-1.5-3-3.6Z" fill="#FFFDF6" opacity=".55"/>
+              <path d="M2.6 17.6c1.7-3 3.2-3 4.8-.2s3.2 2.8 5 .2 3.3-2.8 4.8-.2 3.2 2.8 4.2.6" fill="none" stroke="#FF8B96" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="motion-copy"><b>弹簧惯性甩尾</b><span>SPRING · FOLLOW</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 05 额外有趣内容 ===== -->
+    <section class="extras" aria-label="额外有趣内容">
+      <div class="sec-head">
+        <span class="sec-index">05</span>
+        <h2>额外有趣内容</h2>
+        <span class="sec-en">EXTRA FUN</span>
+        <span class="sec-note hot">全部学习解锁 · 无付费抽卡</span>
+      </div>
+      <div class="extra-grid">
+        <article class="extra-card c1">
+          <div class="extra-head">
+            <div class="extra-ic">
+              <svg viewBox="0 0 36 36" aria-hidden="true"><use href="#miniBlue" x="3" y="2" width="30" height="30"/></svg>
+            </div>
+            <div class="extra-copy">
+              <div class="extra-kicker">COLLECTION</div>
+              <h3>海豹盲盒陈列架</h3>
+            </div>
+          </div>
+          <p>掌握单词解锁软糖海豹手办，摆满小店橱窗；不做付费抽卡。</p>
+        </article>
+        <article class="extra-card c2">
+          <div class="extra-head">
+            <div class="extra-ic">
+              <svg viewBox="0 0 36 36" aria-hidden="true">
+                <path d="M11 29c-2-5.2-4.2-7.6-4.2-10.8 0-1.7 2.1-1.9 2.9-.4l1.5 2.7V10c0-1.9 2.5-1.9 2.5 0v7c.2-2.1 2.7-2.1 2.7 0v1.3c.2-1.9 2.6-1.9 2.6 0v1.4c.3-1.8 2.6-1.6 2.5.3l-.3 6c-.1 2.3-1.9 3.9-4.2 3.9h-4.6c-1.4 0-2.4-.3-3.4-1Z" fill="#FFB489" stroke="#FFFDF6" stroke-width="1.4" stroke-linejoin="round"/>
+                <path d="M27 7.2l1.4 3.1 3.1 1.4-3.1 1.4-1.4 3.1-1.4-3.1-3.1-1.4 3.1-1.4Z" fill="#FFFDF6"/>
+              </svg>
+            </div>
+            <div class="extra-copy">
+              <div class="extra-kicker">SQUISH · PLAY</div>
+              <h3>捏一捏海豹</h3>
+            </div>
+          </div>
+          <p>戳一戳会 Q 弹回应，等待出餐也有软萌弹簧音效。</p>
+        </article>
+        <article class="extra-card c3">
+          <div class="extra-head">
+            <div class="extra-ic">
+              <svg viewBox="0 0 36 36" aria-hidden="true">
+                <rect x="9" y="12" width="18" height="19" rx="7" fill="#FFE27A" stroke="#FFFDF6" stroke-width="1.4"/>
+                <rect x="7.5" y="7.5" width="21" height="6" rx="3" fill="#FFB489" stroke="#FFFDF6" stroke-width="1.4"/>
+                <circle cx="14" cy="20.5" r="2.7" fill="#A6EFDD"/><circle cx="22" cy="19" r="2.7" fill="#FF8B8B"/><circle cx="18.2" cy="25.2" r="2.7" fill="#B7A4FF"/>
+                <path d="M29.8 15.2c1.6 1.8 1.6 3.4 0 5.1" fill="none" stroke="#FF8B96" stroke-width="1.4" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="extra-copy">
+              <div class="extra-kicker">COMBO JAR</div>
+              <h3>软糖罐连击</h3>
+            </div>
+          </div>
+          <p>答对累积软糖，连击越高罐子越满；答错只轻轻晃。</p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="foot-left"><span class="foot-dot" aria-hidden="true"></span>概念提案 · 非最终界面</div>
+      <div class="foot-right">词汇豹豹 WORD PALS · 美术方向 C</div>
+    </footer>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>方案 A · 奶油绘本馆</title>
+<link rel="stylesheet" href="storybook.css">
+</head>
+<body>
+<div class="board" id="board">
+  <div class="inner">
+
+    <header class="header">
+      <div class="header-left">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> 方案 A · ART DIRECTION 01</div>
+        <h1>奶油<span>绘本</span>馆</h1>
+        <p class="tagline">把单词煮成热乎乎的故事，让海豹弹成一颗小星星。</p>
+      </div>
+      <div class="stamp" aria-hidden="true">
+        <small>STYLE A</small>
+        <span>暖色绘本</span>
+        <span>× Q版海豹</span>
+      </div>
+    </header>
+
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <span class="sec-title">主角与角色</span>
+      <span class="sec-line"></span>
+      <span class="sec-note">圆滚滚 · 粗线 · 贴纸感</span>
+    </div>
+
+    <section class="hero" aria-label="主角设定">
+      <div class="blob blob-l"></div>
+      <div class="blob blob-r"></div>
+      <div class="blob-dots"></div>
+
+      <div class="word-tile tile-a">
+        <span class="tile-en">butter</span>
+        <span class="tile-zh">n. 黄油</span>
+      </div>
+      <div class="word-tile tile-b">
+        <span class="tile-en">laugh</span>
+        <span class="tile-zh">v. 笑</span>
+      </div>
+      <span class="hero-star star-a"><svg><use href="#sp-star"/></svg></span>
+      <span class="hero-star star-b"><svg><use href="#sp-star"/></svg></span>
+      <span class="hero-star star-c"><svg><use href="#sp-star"/></svg></span>
+
+      <div class="hero-seal chef-seal">
+        <div class="hero-tag">主厨豹豹</div>
+        <svg viewBox="0 0 240 240" aria-label="主厨豹豹"><use href="#seal-chef"/></svg>
+      </div>
+      <div class="hero-seal fighter-seal">
+        <div class="hero-tag">弹射豹豹</div>
+        <svg viewBox="0 0 220 220" aria-label="弹射豹豹"><use href="#seal-fighter"/></svg>
+      </div>
+
+      <div class="hero-caption">同一只海豹，两副小围裙</div>
+    </section>
+
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <span class="sec-title">两个小世界</span>
+      <span class="sec-line"></span>
+      <span class="sec-note">把学习做成一件热腾腾的小事</span>
+    </div>
+
+    <section class="worlds">
+      <article class="world kitchen">
+        <div class="world-tiles"></div>
+        <div class="awning"></div>
+        <div class="world-label">欢闹厨房</div>
+        <div class="kitchen-lamp"></div>
+        <div class="kitchen-shelf">
+          <span class="jar jar-a"></span>
+          <span class="jar jar-b"></span>
+          <span class="jar jar-c"></span>
+        </div>
+        <div class="kitchen-chef">
+          <svg viewBox="0 0 240 240"><use href="#seal-chef"/></svg>
+        </div>
+        <div class="ticket">
+          <span class="ticket-tag">看释义</span>
+          <span class="ticket-meaning">n. 黄油</span>
+          <span class="ticket-answer"><svg><use href="#sp-check"/></svg>butter</span>
+        </div>
+        <div class="kitchen-steam steam-a"></div>
+        <div class="kitchen-steam steam-b"></div>
+        <div class="kitchen-plate">
+          <svg viewBox="0 0 180 140"><use href="#dish-pudding"/></svg>
+        </div>
+        <div class="kitchen-counter"></div>
+        <div class="world-foot kitchen-foot">
+          <span>选对单词，端走甜品</span>
+          <span class="foot-coin"><svg><use href="#sp-coin"/></svg>+3</span>
+        </div>
+      </article>
+
+      <article class="world seals">
+        <div class="pool-rings"></div>
+        <div class="world-label">豹豹碰碰</div>
+        <div class="prompt-tag">v. 笑；发笑</div>
+        <div class="splash splash-l"></div>
+        <div class="splash splash-r"></div>
+
+        <div class="bump bumper-a"></div>
+        <div class="bump bumper-b"></div>
+
+        <div class="mini-row enemy-row">
+          <div class="mini-cell" style="left:40px;top:40px;--fur:#FFD0A6;--ring:#F0785E;--band:#FFF3D6;--cheek:#F19A8E">
+            <svg class="mini-seal" viewBox="0 0 150 150"><use href="#seal-float"/></svg>
+            <span class="word-tag">story</span>
+          </div>
+          <div class="mini-cell" style="left:110px;top:36px;--fur:#F6BED0;--ring:#FFC857;--band:#2E7C74;--cheek:#EF9EAB">
+            <svg class="mini-seal" viewBox="0 0 150 150"><use href="#seal-float"/></svg>
+            <span class="word-tag">garden</span>
+          </div>
+          <div class="mini-cell" style="left:180px;top:40px;--fur:#BFD8F2;--ring:#FFC857;--band:#FFF3D6;--cheek:#E4A3B5">
+            <svg class="mini-seal" viewBox="0 0 150 150"><use href="#seal-float"/></svg>
+            <span class="word-tag">river</span>
+          </div>
+        </div>
+
+        <div class="mini-row ally-row">
+          <div class="mini-cell selected" style="left:40px;top:142px;--fur:#FFF7E8;--ring:#2E7C74;--band:#EF7B63;--cheek:#F5A79B">
+            <span class="select-halo"></span>
+            <svg class="mini-seal" viewBox="0 0 150 150"><use href="#seal-float"/></svg>
+            <span class="word-tag selected-tag">laugh</span>
+          </div>
+          <div class="mini-cell" style="left:110px;top:138px;--fur:#CDEFE2;--ring:#F0785E;--band:#FFF3D6;--cheek:#F0A2AE">
+            <svg class="mini-seal" viewBox="0 0 150 150"><use href="#seal-float"/></svg>
+            <span class="word-tag">light</span>
+          </div>
+          <div class="mini-cell" style="left:180px;top:142px;--fur:#EFE1FF;--ring:#FFC857;--band:#2E7C74;--cheek:#EDB1C7">
+            <svg class="mini-seal" viewBox="0 0 150 150"><use href="#seal-float"/></svg>
+            <span class="word-tag">feather</span>
+          </div>
+        </div>
+
+        <svg class="aim" viewBox="0 0 266 232" aria-hidden="true">
+          <path d="M66 166 C104 140 138 104 194 72" fill="none" stroke="#FFF6E2" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="2 9"/>
+          <path d="M184 67 L198 69 L190 80" fill="none" stroke="#FFF6E2" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+
+        <div class="impact-burst">
+          <span>砰!</span>
+        </div>
+
+        <div class="world-foot seals-foot">
+          <span>拖拽发射 · 先击破 3 只</span>
+          <span class="foot-pip"><i></i><i></i><i></i></span>
+        </div>
+      </article>
+    </section>
+
+    <div class="sec-head palette-head">
+      <span class="sec-num">03</span>
+      <span class="sec-title">色彩与材质</span>
+      <span class="sec-line"></span>
+      <span class="sec-note">纸纹 · 粗描边 · 硬投影</span>
+    </div>
+
+    <section class="palette">
+      <div class="swatch"><span class="chip c-paper"></span><b>奶油纸</b><small>#F8EEDB</small></div>
+      <div class="swatch"><span class="chip c-ink"></span><b>暖墨</b><small>#3F2D26</small></div>
+      <div class="swatch"><span class="chip c-teal"></span><b>海盐绿</b><small>#2E7C74</small></div>
+      <div class="swatch"><span class="chip c-mint"></span><b>薄荷</b><small>#8EDBC5</small></div>
+      <div class="swatch"><span class="chip c-coral"></span><b>珊瑚</b><small>#EF7B63</small></div>
+      <div class="swatch"><span class="chip c-butter"></span><b>黄油</b><small>#FFD477</small></div>
+    </section>
+
+    <section class="notes">
+      <article class="note">
+        <h3><svg class="h-ic"><use href="#sp-star"/></svg>动效语言</h3>
+        <ul>
+          <li>蓄力时压扁、发射时拉长，拖尾带曲奇碎星。</li>
+          <li>订单纸签弹入，餐盘抛物线飞到顾客头顶。</li>
+          <li>命中顿帧 60–90ms，轻震动 + 星星炸开。</li>
+        </ul>
+      </article>
+      <article class="note">
+        <h3><svg class="h-ic"><use href="#sp-flame"/></svg>额外有趣内容</h3>
+        <ul>
+          <li>食谱图鉴：每掌握一个词，解锁一张手绘小食谱。</li>
+          <li>海豹常客：不同顾客带来不同题型和碎碎念。</li>
+          <li>午后小故事：每话通关后的一页绘本彩蛋。</li>
+        </ul>
+      </article>
+    </section>
+
+    <footer class="footer">
+      <span>概念提案 A · 非最终界面</span>
+      <span>字体：站酷快乐体（OFL）+ Noto Sans SC</span>
+    </footer>
+  </div>
+</div>
+
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+  <defs>
+    <pattern id="ringStripes" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+      <rect width="10" height="26" fill="#FFF6E2" opacity=".82"/>
+    </pattern>
+
+    <symbol id="seal-face" viewBox="0 0 120 112">
+      <path d="M90 86 C112 70 122 86 114 99 C107 108 96 102 91 96 Z" fill="var(--fur,#FFF7E8)" stroke="var(--line,#3F2D26)" stroke-width="4.2" stroke-linejoin="round"/>
+      <path d="M14 78 C2 80 -2 92 6 98 C14 104 22 96 22 86 Z" fill="var(--fur,#FFF7E8)" stroke="var(--line,#3F2D26)" stroke-width="4.2" stroke-linejoin="round"/>
+      <path d="M106 78 C118 80 122 92 114 98 C106 104 98 96 98 86 Z" fill="var(--fur,#FFF7E8)" stroke="var(--line,#3F2D26)" stroke-width="4.2" stroke-linejoin="round"/>
+      <path d="M8 58 C8 26 30 8 60 8 C90 8 112 26 112 58 C112 86 90 102 60 102 C30 102 8 86 8 58 Z" fill="var(--fur,#FFF7E8)" stroke="var(--line,#3F2D26)" stroke-width="4.2" stroke-linejoin="round"/>
+      <ellipse cx="60" cy="77" rx="34" ry="20" fill="var(--belly,#FFFDF6)" opacity=".8"/>
+      <g opacity="var(--band-opacity,1)">
+        <path d="M14 34 Q60 20 106 34 L103 46 Q60 32 17 46 Z" fill="var(--band,#FF9D7A)" stroke="var(--line,#3F2D26)" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M103 39 C113 32 121 38 117 45 C113 49 106 45 103 43 Z" fill="var(--band,#FF9D7A)" stroke="var(--line,#3F2D26)" stroke-width="3.4" stroke-linejoin="round"/>
+      </g>
+      <ellipse cx="44" cy="53" rx="5.2" ry="6.2" fill="var(--line,#3F2D26)"/>
+      <ellipse cx="76" cy="53" rx="5.2" ry="6.2" fill="var(--line,#3F2D26)"/>
+      <circle cx="45.5" cy="51" r="1.8" fill="#FFFDF6"/>
+      <circle cx="77.5" cy="51" r="1.8" fill="#FFFDF6"/>
+      <ellipse cx="28" cy="67" rx="9.5" ry="5.5" fill="var(--cheek,#F5A79B)" opacity=".85"/>
+      <ellipse cx="92" cy="67" rx="9.5" ry="5.5" fill="var(--cheek,#F5A79B)" opacity=".85"/>
+      <path d="M60 62 Q53 62 55.5 66.5 Q60 72 64.5 66.5 Q67 62 60 62 Z" fill="var(--nose,#87594A)"/>
+      <path d="M60 68 Q54 76 48 72 M60 68 Q66 76 72 72" fill="none" stroke="var(--line,#3F2D26)" stroke-width="3" stroke-linecap="round"/>
+      <path d="M27 68 L11 64 M27 73 L11 77 M93 68 L109 64 M93 73 L109 77" fill="none" stroke="var(--line,#3F2D26)" stroke-width="2.4" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="seal-float" viewBox="0 0 150 150">
+      <ellipse cx="75" cy="96" rx="65" ry="28" fill="var(--ring,#FFC857)" stroke="var(--line,#3F2D26)" stroke-width="5" stroke-linejoin="round"/>
+      <ellipse cx="75" cy="96" rx="65" ry="28" fill="url(#ringStripes)"/>
+      <ellipse cx="75" cy="96" rx="65" ry="28" fill="none" stroke="var(--line,#3F2D26)" stroke-width="5"/>
+      <use href="#seal-face" x="18" y="14" width="114" height="106"/>
+      <path d="M10 96 C22 124 128 124 140 96 L140 104 C128 136 22 136 10 104 Z" fill="var(--ring,#FFC857)"/>
+      <path d="M10 96 C22 124 128 124 140 96 L140 104 C128 136 22 136 10 104 Z" fill="url(#ringStripes)"/>
+      <path d="M10 96 C22 124 128 124 140 96 L140 104 C128 136 22 136 10 104 Z" fill="none" stroke="var(--line,#3F2D26)" stroke-width="5" stroke-linejoin="round"/>
+    </symbol>
+
+    <symbol id="seal-chef" viewBox="0 0 240 240">
+      <ellipse cx="120" cy="226" rx="82" ry="10" fill="#3F2D26" opacity=".14"/>
+      <path d="M185 170 C212 158 229 172 224 192 C218 210 196 216 181 202 C189 194 192 184 185 170 Z" fill="#FFF7E8" stroke="#3F2D26" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M24 136 C24 92 56 70 120 70 C184 70 216 92 216 136 C216 180 178 206 120 206 C62 206 24 180 24 136 Z" fill="#FFF7E8" stroke="#3F2D26" stroke-width="5" stroke-linejoin="round"/>
+      <ellipse cx="120" cy="158" rx="64" ry="42" fill="#FFFDF5" opacity=".9"/>
+      <path d="M30 168 C8 172 2 190 16 200 C30 210 48 198 46 180 Z" fill="#FFF7E8" stroke="#3F2D26" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M68 166 Q120 178 172 166 L180 204 Q120 220 60 204 Z" fill="#8EDBC5" stroke="#3F2D26" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M82 174 Q120 182 158 174" fill="none" stroke="#5FBAA4" stroke-width="3" stroke-linecap="round"/>
+      <path d="M90 190 Q120 196 150 190 L148 204 Q120 210 92 204 Z" fill="#FFF8E8" stroke="#3F2D26" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M112 196 q5 -5 10 0 q-2 5 -5 6 q-3 -1 -5 -6 Z" fill="#EF7B63"/>
+      <g transform="rotate(18 212 160)">
+        <path d="M212 200 L212 132" stroke="#3F2D26" stroke-width="15" stroke-linecap="round"/>
+        <path d="M212 200 L212 132" stroke="#D8985F" stroke-width="9" stroke-linecap="round"/>
+        <path d="M212 122 C194 108 194 88 210 86 C228 84 232 106 221 122 Z" fill="#E2AA6C" stroke="#3F2D26" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M210 100 Q218 98 220 108" fill="none" stroke="#F7D8AD" stroke-width="4" stroke-linecap="round"/>
+      </g>
+      <path d="M210 150 C228 152 238 168 228 182 C216 196 198 184 200 166 Z" fill="#FFF7E8" stroke="#3F2D26" stroke-width="5" stroke-linejoin="round"/>
+      <ellipse cx="86" cy="126" rx="8" ry="9" fill="#3F2D26"/>
+      <ellipse cx="154" cy="126" rx="8" ry="9" fill="#3F2D26"/>
+      <circle cx="88.5" cy="122.5" r="2.5" fill="#FFFDF5"/>
+      <circle cx="156.5" cy="122.5" r="2.5" fill="#FFFDF5"/>
+      <path d="M68 108 Q78 101 88 106" fill="none" stroke="#3F2D26" stroke-width="4" stroke-linecap="round"/>
+      <path d="M172 108 Q162 101 152 106" fill="none" stroke="#3F2D26" stroke-width="4" stroke-linecap="round"/>
+      <path d="M120 137 Q111 137 114 143 Q120 150 126 143 Q129 137 120 137 Z" fill="#8A5B4A"/>
+      <path d="M120 148 Q110 158 102 153 M120 148 Q130 158 138 153" fill="none" stroke="#3F2D26" stroke-width="3.5" stroke-linecap="round"/>
+      <ellipse cx="72" cy="144" rx="13" ry="7.5" fill="#F5A79B" opacity=".8"/>
+      <ellipse cx="168" cy="144" rx="13" ry="7.5" fill="#F5A79B" opacity=".8"/>
+      <path d="M66 146 L46 141 M66 151 L46 154 M174 146 L194 141 M174 151 L194 154" fill="none" stroke="#3F2D26" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M64 78 C42 78 38 56 58 50 C54 26 86 14 102 28 C112 4 154 6 156 32 C186 28 194 66 174 78 Z" fill="#FFF9EE" stroke="#3F2D26" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M64 78 Q120 66 174 78 L171 94 Q120 82 67 94 Z" fill="#2E7C74" stroke="#3F2D26" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M84 52 Q90 64 88 76 M120 30 Q126 54 122 72 M152 44 Q151 60 154 74" fill="none" stroke="#D9E7E1" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="seal-fighter" viewBox="0 0 220 220">
+      <ellipse cx="110" cy="212" rx="80" ry="10" fill="#3F2D26" opacity=".14"/>
+      <path d="M12 188 C2 178 -2 190 5 198 C10 203 16 198 14 190 Z" fill="#8EDBC5" stroke="#3F2D26" stroke-width="3"/>
+      <ellipse cx="198" cy="188" rx="7" ry="7" fill="#8EDBC5" stroke="#3F2D26" stroke-width="3"/>
+      <ellipse cx="110" cy="160" rx="86" ry="38" fill="#FFC857" stroke="#3F2D26" stroke-width="5"/>
+      <ellipse cx="110" cy="160" rx="86" ry="38" fill="url(#ringStripes)"/>
+      <ellipse cx="110" cy="160" rx="86" ry="38" fill="none" stroke="#3F2D26" stroke-width="5"/>
+      <path d="M34 118 C34 70 64 44 110 44 C156 44 186 70 186 118 C186 156 156 180 110 180 C64 180 34 156 34 118 Z" fill="#FFF7E8" stroke="#3F2D26" stroke-width="5" stroke-linejoin="round"/>
+      <ellipse cx="110" cy="134" rx="50" ry="34" fill="#FFFDF5" opacity=".92"/>
+      <path d="M44 104 C24 92 10 74 20 60 C32 46 54 62 56 86" fill="#FFF7E8" stroke="#3F2D26" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M176 128 C198 130 208 148 196 160 C182 172 164 156 166 140" fill="#FFF7E8" stroke="#3F2D26" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M64 82 Q78 92 94 84 M156 82 Q142 92 126 84" fill="none" stroke="#3F2D26" stroke-width="5.5" stroke-linecap="round"/>
+      <ellipse cx="82" cy="102" rx="7.5" ry="8.5" fill="#3F2D26"/>
+      <ellipse cx="138" cy="102" rx="7.5" ry="8.5" fill="#3F2D26"/>
+      <circle cx="84" cy="99" r="2.2" fill="#FFFDF5"/>
+      <circle cx="140" cy="99" r="2.2" fill="#FFFDF5"/>
+      <ellipse cx="60" cy="121" rx="11" ry="6.5" fill="#F5A79B" opacity=".85"/>
+      <ellipse cx="160" cy="121" rx="11" ry="6.5" fill="#F5A79B" opacity=".85"/>
+      <path d="M110 111 Q103 111 105.5 115 Q110 120 114.5 115 Q117 111 110 111 Z" fill="#87594A"/>
+      <path d="M96 118 Q110 116 124 118 Q118 132 110 133 Q102 132 96 118 Z" fill="#3F2D26"/>
+      <ellipse cx="110" cy="128" rx="6" ry="3.5" fill="#F08F84"/>
+      <path d="M58 66 Q110 42 162 66 M62 74 Q110 50 158 74" fill="none" stroke="#FFF7E8" stroke-width="5"/>
+      <path d="M40 66 Q110 42 180 66 L176 82 Q110 58 44 82 Z" fill="#2E7C74" stroke="#3F2D26" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M174 66 C192 58 204 64 200 74 C194 84 184 78 176 74 Z" fill="#2E7C74" stroke="#3F2D26" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M178 74 C194 78 204 90 194 98 C184 104 174 90 172 82 Z" fill="#2E7C74" stroke="#3F2D26" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M110 53 l4.2 8.2 9 1.3 -6.5 6.4 1.6 9 -8.3 -4.4 -8.3 4.4 1.6 -9 -6.5 -6.4 9 -1.3 Z" fill="#FFD477" stroke="#3F2D26" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M24 158 C38 198 182 198 196 158 L196 172 C184 212 36 212 24 172 Z" fill="#FFC857"/>
+      <path d="M24 158 C38 198 182 198 196 158 L196 172 C184 212 36 212 24 172 Z" fill="url(#ringStripes)"/>
+      <path d="M24 158 C38 198 182 198 196 158 L196 172 C184 212 36 212 24 172 Z" fill="none" stroke="#3F2D26" stroke-width="5" stroke-linejoin="round"/>
+    </symbol>
+
+    <symbol id="dish-pudding" viewBox="0 0 180 140">
+      <ellipse cx="90" cy="125" rx="67" ry="10" fill="#3F2D26" opacity=".14"/>
+      <path d="M55 44 Q52 34 58 24 M70 40 Q68 32 72 26" fill="none" stroke="#FFF6E6" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+      <ellipse cx="90" cy="111" rx="68" ry="15" fill="#FFF7E8" stroke="#3F2D26" stroke-width="4.5"/>
+      <ellipse cx="90" cy="108" rx="49" ry="9" fill="#F1E2C9"/>
+      <path d="M40 104 C36 84 46 68 64 62 C80 57 100 57 116 62 C134 68 144 84 140 104 Z" fill="#FFD477" stroke="#3F2D26" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M58 64 C74 54 104 54 122 64 C130 70 128 78 120 78 C112 78 108 70 98 70 C88 70 86 80 76 80 C66 80 64 72 58 70 Z" fill="#FFF9EE" stroke="#3F2D26" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M58 80 Q59 92 66 99" fill="none" stroke="#FFF4DA" stroke-width="4.5" stroke-linecap="round" opacity=".85"/>
+      <circle cx="94" cy="51" r="10" fill="#EF7B63" stroke="#3F2D26" stroke-width="3.5"/>
+      <path d="M94 41 C100 32 108 32 113 28" fill="none" stroke="#3F2D26" stroke-width="3" stroke-linecap="round"/>
+      <path d="M104 37 C108 30 116 30 120 34 C116 40 108 41 104 37 Z" fill="#8EDBC5" stroke="#3F2D26" stroke-width="2.5"/>
+      <circle cx="34" cy="106" r="4" fill="#EF7B63"/>
+      <circle cx="148" cy="104" r="4" fill="#8EDBC5"/>
+      <circle cx="126" cy="114" r="3" fill="#FFD477" stroke="#3F2D26" stroke-width="1.5"/>
+    </symbol>
+
+    <symbol id="sp-star" viewBox="0 0 24 24">
+      <path d="M12 2c.7 5.3 2.7 7.3 8 8-5.3.7-7.3 2.7-8 8-.7-5.3-2.7-7.3-8-8 5.3-.7 7.3-2.7 8-8Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="sp-flame" viewBox="0 0 24 24">
+      <path d="M12.2 2.4c.5 3.1 3.2 4.7 4.7 7 1 1.6 1.2 3.2.8 4.9-.7 3.1-3.2 5.2-5.9 5.2-3.5 0-6.2-2.7-6.2-6.2 0-2.6 1.5-4.5 3-6.4.4 1.6 1 2.6 2 3.4.1-2.8.7-5.3 1.6-7.9Z" fill="#EF7B63"/>
+      <path d="M12 12.2c1.4 1.3 2.4 2.4 2.4 4a2.4 2.4 0 0 1-4.8 0c0-1.6 1-2.7 2.4-4Z" fill="#FFD477"/>
+    </symbol>
+    <symbol id="sp-coin" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10" fill="#FFD477" stroke="#3F2D26" stroke-width="2.2"/>
+      <ellipse cx="10.5" cy="12" rx="4.4" ry="2.8" fill="#E4A03B"/>
+      <path d="M14.6 12 L18.2 9.4 L18.2 14.6 Z" fill="#E4A03B"/>
+      <circle cx="8.9" cy="11.2" r=".8" fill="#FFF7E4"/>
+    </symbol>
+    <symbol id="sp-check" viewBox="0 0 24 24">
+      <path d="M4.5 12.6 9.6 17.5 19.5 6.8" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+</svg>
+</body>
+</html>

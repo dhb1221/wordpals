@@ -1,0 +1,20 @@
+# Signing keys and passwords
+android/keys/
+*.p12
+*.pass
+
+# Raw dictionary data (download separately)
+data/raw/
+
+# Build outputs and generated copies
+android/build/
+android/out/
+android/app/src/main/assets/www/
+android/setup.log
+data/*.log
+data/*.bak
+
+# Test screenshots and local scratch files
+tests/shots/
+*.log
+.DS_Store

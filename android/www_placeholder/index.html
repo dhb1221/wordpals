@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#10131a">
+  <title>词汇豹豹</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      background: radial-gradient(circle at 50% 0%, #1f2a44 0%, #10131a 58%);
+      color: #f4f1e8;
+      font-family: system-ui, -apple-system, "Noto Sans SC", "PingFang SC", sans-serif;
+      padding: max(24px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right))
+               max(28px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+      display: flex; justify-content: center;
+    }
+    main { width: 100%; max-width: 520px; }
+    .badge {
+      display: inline-block; padding: 5px 11px; border-radius: 999px;
+      background: rgba(255, 179, 0, .16); color: #ffcf66;
+      border: 1px solid rgba(255, 179, 0, .35); font-size: 12px; letter-spacing: .08em;
+    }
+    h1 { font-size: clamp(34px, 11vw, 52px); margin: 14px 0 8px; letter-spacing: .04em; }
+    .lead { color: #cbd3e1; line-height: 1.7; font-size: 15px; }
+    code { color: #ffcf66; word-break: break-all; font-size: 13px; }
+    .card {
+      margin-top: 22px; padding: 18px 16px 16px; border-radius: 18px;
+      background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .1);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, .25);
+    }
+    .card h2 { margin: 0 0 12px; font-size: 16px; color: #ffe4a8; font-weight: 600; }
+    ul { list-style: none; margin: 0; padding: 0; }
+    li { padding: 9px 0; border-bottom: 1px dashed rgba(255, 255, 255, .12); font-size: 14px; line-height: 1.55; }
+    li:last-child { border-bottom: 0; }
+    .ok { color: #8fe3a5; }
+    .bad { color: #ff9d9d; }
+    button {
+      margin-top: 14px; width: 100%; min-height: 48px; border-radius: 14px; border: 0;
+      background: linear-gradient(180deg, #ffc94d, #f2a400); color: #2a1c00;
+      font-size: 16px; font-weight: 700; font-family: inherit;
+    }
+    button:active { transform: translateY(1px); filter: brightness(.96); }
+    .hint { margin-top: 18px; color: #93a0b5; font-size: 13px; line-height: 1.7; }
+    .hint strong { color: #cbd3e1; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="badge">ANDROID WEBVIEW 外壳</div>
+    <h1>词汇豹豹</h1>
+    <p class="lead">这是打包工具链的<strong>占位页</strong>。把真实网页放进
+      <code>/sdcard/works/word-game/www</code> 后重新打包，整个 <code>www</code> 目录会替换本页。</p>
+
+    <section class="card" aria-label="本页自检">
+      <h2>本页自检</h2>
+      <ul>
+        <li id="bridge">JS 桥：检测中…</li>
+        <li id="storage">本地存储：检测中…</li>
+      </ul>
+      <button id="speak" type="button">试听 “Hello, word pals!”</button>
+    </section>
+
+    <p class="hint">语音由系统 TTS 朗读英文。若点击后没有声音，多半是手机尚未安装或启用英语语音引擎，安装语音包后即可离线发音；网页调用不存在的语音桥时不会报错。</p>
+  </main>
+
+  <script>
+    (function () {
+      var bridgeEl = document.getElementById('bridge');
+      var storageEl = document.getElementById('storage');
+      var speakBtn = document.getElementById('speak');
+
+      function hasNativeTts() {
+        return !!(window.AndroidTTS && typeof window.AndroidTTS.speak === 'function');
+      }
+
+      if (hasNativeTts()) {
+        bridgeEl.textContent = 'JS 桥：已注入 AndroidTTS，可调用 speak(text)';
+        bridgeEl.className = 'ok';
+      } else {
+        bridgeEl.textContent = 'JS 桥：当前环境没有 AndroidTTS（浏览器预览）';
+        bridgeEl.className = 'bad';
+      }
+
+      try {
+        localStorage.setItem('wordpals.placeholder.seen', String(Date.now()));
+        storageEl.textContent = '本地存储：localStorage 可用';
+        storageEl.className = 'ok';
+      } catch (err) {
+        storageEl.textContent = '本地存储：当前环境不可用';
+        storageEl.className = 'bad';
+      }
+
+      function speak(text) {
+        if (hasNativeTts()) {
+          try { window.AndroidTTS.speak(text); return; } catch (err) { /* 继续走浏览器兜底 */ }
+        }
+        if (window.speechSynthesis && typeof window.SpeechSynthesisUtterance === 'function') {
+          try {
+            var u = new SpeechSynthesisUtterance(text);
+            u.lang = 'en-US';
+            window.speechSynthesis.cancel();
+            window.speechSynthesis.speak(u);
+          } catch (err2) { /* 无语音也不报错 */ }
+        }
+      }
+
+      speakBtn.addEventListener('click', function () { speak('Hello, word pals!'); });
+    })();
+  </script>
+</body>
+</html>

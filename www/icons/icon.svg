@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="词汇豹豹">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFF3DB"/>
+      <stop offset=".55" stop-color="#FFE5B7"/>
+      <stop offset="1" stop-color="#F7C9A3"/>
+    </linearGradient>
+    <radialGradient id="sun" cx=".4" cy=".32" r=".72">
+      <stop offset="0" stop-color="#FFE9A6"/>
+      <stop offset="1" stop-color="#FFC857"/>
+    </radialGradient>
+    <radialGradient id="body" cx=".34" cy=".26" r=".82">
+      <stop offset="0" stop-color="#FFFEF9"/>
+      <stop offset=".58" stop-color="#FFF7E8"/>
+      <stop offset="1" stop-color="#EFDFC6"/>
+    </radialGradient>
+    <pattern id="ringStripes" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+      <rect width="10" height="26" fill="#FFF7E8" opacity=".9"/>
+    </pattern>
+  </defs>
+
+  <rect x="0" y="0" width="512" height="512" rx="118" fill="url(#bg)"/>
+  <rect x="11" y="11" width="490" height="490" rx="109" fill="none" stroke="#3F2D26" stroke-width="12"/>
+
+  <!-- 太阳底与纸屑 -->
+  <circle cx="256" cy="252" r="168" fill="url(#sun)" opacity=".95"/>
+  <circle cx="256" cy="252" r="168" fill="none" stroke="#3F2D26" stroke-width="6" stroke-dasharray="2 17" stroke-linecap="round" opacity=".28"/>
+  <circle cx="84" cy="206" r="10" fill="#8EDBC5" opacity=".8"/>
+  <circle cx="430" cy="300" r="12" fill="#EF7B63" opacity=".78"/>
+  <circle cx="410" cy="112" r="8" fill="#FFF7E8" opacity=".9"/>
+
+  <!-- 星星 -->
+  <g fill="#FFF7E8">
+    <path d="M88 108 Q92 128 112 132 Q92 136 88 156 Q84 136 64 132 Q84 128 88 108 Z"/>
+    <path d="M424 184 Q427 198 441 201 Q427 204 424 218 Q421 204 407 201 Q421 198 424 184 Z" opacity=".85"/>
+  </g>
+  <g fill="#EF7B63">
+    <path d="M402 348 Q406 364 422 368 Q406 372 402 388 Q398 372 382 368 Q398 364 402 348 Z"/>
+    <path d="M74 336 Q77 346 87 349 Q77 352 74 362 Q71 352 61 349 Q71 346 74 336 Z" opacity=".8"/>
+  </g>
+
+  <!-- 圆胖海豹，坐在条纹泳圈里 -->
+  <g transform="translate(106 98) scale(2.0)">
+    <!-- 背后泳圈 -->
+    <ellipse cx="75" cy="96" rx="65" ry="28" fill="#FFC857" stroke="#3F2D26" stroke-width="5"/>
+    <ellipse cx="75" cy="96" rx="65" ry="28" fill="url(#ringStripes)"/>
+    <ellipse cx="75" cy="96" rx="65" ry="28" fill="none" stroke="#3F2D26" stroke-width="5"/>
+
+    <!-- 小尾巴与鳍 -->
+    <path d="M90 86 C112 70 122 86 114 99 C107 108 96 102 91 96 Z" fill="#FFF7E8" stroke="#3F2D26" stroke-width="4.2" stroke-linejoin="round"/>
+    <path d="M14 78 C2 80 -2 92 6 98 C14 104 22 96 22 86 Z" fill="#FFF7E8" stroke="#3F2D26" stroke-width="4.2" stroke-linejoin="round"/>
+    <path d="M106 78 C118 80 122 92 114 98 C106 104 98 96 98 86 Z" fill="#FFF7E8" stroke="#3F2D26" stroke-width="4.2" stroke-linejoin="round"/>
+
+    <!-- 身体 -->
+    <path d="M8 58 C8 26 30 8 60 8 C90 8 112 26 112 58 C112 86 90 102 60 102 C30 102 8 86 8 58 Z" fill="url(#body)" stroke="#3F2D26" stroke-width="4.4" stroke-linejoin="round"/>
+    <ellipse cx="60" cy="78" rx="33" ry="19" fill="#FFFDF6" opacity=".78"/>
+
+    <!-- 薄荷色头带 -->
+    <path d="M14 34 Q60 20 106 34 L103 47 Q60 33 17 47 Z" fill="#2E7C74" stroke="#3F2D26" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M103 39 C113 32 121 38 117 45 C113 49 106 45 103 43 Z" fill="#2E7C74" stroke="#3F2D26" stroke-width="3.4" stroke-linejoin="round"/>
+    <circle cx="52" cy="36" r="3.2" fill="#FFD477"/>
+
+    <!-- 脸 -->
+    <ellipse cx="44" cy="55" rx="5.2" ry="6.2" fill="#3F2D26"/>
+    <ellipse cx="76" cy="55" rx="5.2" ry="6.2" fill="#3F2D26"/>
+    <circle cx="45.5" cy="53" r="1.8" fill="#FFFDF6"/>
+    <circle cx="77.5" cy="53" r="1.8" fill="#FFFDF6"/>
+    <ellipse cx="28" cy="69" rx="9.5" ry="5.5" fill="#F5A79B" opacity=".85"/>
+    <ellipse cx="92" cy="69" rx="9.5" ry="5.5" fill="#F5A79B" opacity=".85"/>
+    <path d="M60 64 Q53 64 55.5 68.5 Q60 74 64.5 68.5 Q67 64 60 64 Z" fill="#87594A"/>
+    <path d="M60 70 Q54 78 48 74 M60 70 Q66 78 72 74" fill="none" stroke="#3F2D26" stroke-width="3" stroke-linecap="round"/>
+    <path d="M27 70 L11 66 M27 75 L11 79 M93 70 L109 66 M93 75 L109 79" fill="none" stroke="#3F2D26" stroke-width="2.4" stroke-linecap="round"/>
+
+    <!-- 前方泳圈 -->
+    <path d="M10 96 C22 124 128 124 140 96 L140 104 C128 136 22 136 10 104 Z" fill="#FFC857"/>
+    <path d="M10 96 C22 124 128 124 140 96 L140 104 C128 136 22 136 10 104 Z" fill="url(#ringStripes)"/>
+    <path d="M10 96 C22 124 128 124 140 96 L140 104 C128 136 22 136 10 104 Z" fill="none" stroke="#3F2D26" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- 单词小纸签 -->
+  <g transform="translate(56 392) rotate(-6)">
+    <rect width="126" height="70" rx="20" fill="#FFF7E8" stroke="#3F2D26" stroke-width="8"/>
+    <text x="63" y="49" text-anchor="middle" font-family="'ZCOOL KuaiLe','Noto Sans SC','PingFang SC',sans-serif" font-size="42" font-weight="900" fill="#2E7C74">Aa</text>
+    <path d="M18 14 L52 14" stroke="#FFD477" stroke-width="8" stroke-linecap="round" opacity=".9"/>
+  </g>
+</svg>

@@ -1,0 +1,17 @@
+{
+  "name": "词汇豹豹 · WordPals",
+  "short_name": "词汇豹豹",
+  "description": "奶油绘本风的英语单词记忆小游戏：词味小馆与海豹弹弹乐",
+  "lang": "zh-CN",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F8EEDB",
+  "theme_color": "#F8EEDB",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

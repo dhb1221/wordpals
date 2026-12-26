@@ -1,0 +1,18 @@
+{
+  "total": 15102,
+  "tagged_ecdict_rows": 14927,
+  "primary_from_lists": 1532,
+  "primary_extra": 195,
+  "level_counts": {
+    "primary": 1530,
+    "zk": 1596,
+    "gk": 3668,
+    "cet4": 3844,
+    "cet6": 5399,
+    "ky": 4797,
+    "toefl": 6964,
+    "ielts": 5034,
+    "gre": 7492
+  },
+  "bytes": 2413159
+}
