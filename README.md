@@ -3,7 +3,8 @@
 奶油绘本风的竖屏英语单词记忆小游戏。网页版可以离线运行，安卓版是同一套网页的 WebView 封装；两边共用词库，学习进度分别保存在本机。记忆是主轴，两个玩法只是把复习包装成小馆经营和弹射对战。
 
 在线试玩：<https://dhb1221.github.io/wordpals/>  
-GitHub 仓库：<https://github.com/dhb1221/wordpals>
+GitHub 仓库：<https://github.com/dhb1221/wordpals>  
+安卓 APK / 单文件网页版下载：<https://github.com/dhb1221/wordpals/releases/latest>
 
 ## 1.2.1 更新
 
